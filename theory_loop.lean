@@ -1,5 +1,5 @@
 import Lean.Meta
-import LeanTheory.Elaborate
+import LeanTheory
 
 /-!
 # The `theory_loop` executable

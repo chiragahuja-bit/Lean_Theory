@@ -10,3 +10,11 @@ a **counterexample** (the law excludes something).
 - [`QuasisymmetryNotSymmetry.lean`](QuasisymmetryNotSymmetry.lean): a local counterexample showing
   that a symmetry of a scalar field need not be a symmetry of the vector-field equations built
   from it (uses `Theory/Fields/LieGradient`).
+- [`Rupert.lean`](Rupert.lean): for `Kernel/Rupert`, the vacuous empty case (`isRupert_empty`),
+  points and segments are not Rupert (`not_isRupert_singleton`, `not_isRupert_pair`), the closed
+  ball is not Rupert (`not_isRupertSet_closedBall`), the interior clause matters
+  (`passes_without_interior`), and scaled passages imply Rupert (`isRupert_of_scaledRupert`). The
+  polyhedral instance (cube) comes with `N-R5`.
+- [`Curves.lean`](Curves.lean): for `Kernel/Curves`, lines have curvature `0`, the arc-length circle
+  of radius `r` has curvature `1 / r` and length `2πr`, the cusp is not regular, and curvature is
+  invariant under affine reparametrization and scales like inverse length.
