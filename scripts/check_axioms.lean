@@ -81,3 +81,16 @@ run_cmd do
 #print axioms LeanTheory.Curves.not_isRegularCurve_cusp
 #print axioms LeanTheory.Curves.curvature_comp_affine
 #print axioms LeanTheory.Curves.curvature_const_smul
+#print axioms LeanTheory.Curves.cross_eq_crossProduct
+#print axioms LeanTheory.Curves.norm_cross_sq
+#print axioms LeanTheory.Curves.curvature_eq_norm_cross
+#print axioms LeanTheory.Curves.cross_ne_zero_iff_curvature_pos
+#print axioms LeanTheory.Curves.isRegularCurve_helix
+#print axioms LeanTheory.Curves.curvature_helix
+#print axioms LeanTheory.Curves.torsion_helix
+#print axioms LeanTheory.Curves.curvature_helix_flat
+#print axioms LeanTheory.Curves.torsion_helix_flat
+#print axioms LeanTheory.Curves.torsion_helix_ne_zero
+#print axioms LeanTheory.Curves.torsion_helix_neg
+#print axioms LeanTheory.Curves.curvature_helix_neg
+#print axioms LeanTheory.Curves.torsion_eq_zero_of_planar

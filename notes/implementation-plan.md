@@ -19,10 +19,12 @@ Two tracks, seeded 2026-12-02.
 **Verified foundation:** the template's worked example and certificate toolkit, plus the Rupert
 kernel (`Kernel/Rupert.lean`: `IsRupert`, `ScaledRupert`, vertex reductions) and its sanity
 checks (`Sanity/Rupert.lean`). No solid is certified Rupert yet. Curves: definitions (regular curve, arc length, dimension-free
-curvature) and sanity checks compile (`Kernel/Curves.lean`, `Sanity/Curves.lean`).
+curvature), the space-curve formulas (cross product, Lagrange's identity, torsion) and sanity
+checks compile, including the helix (`Kernel/Curves`, `Kernel/SpaceCurves`, `Sanity/Curves`,
+`Sanity/SpaceCurves`).
 **Everything below about Rupert or curves is sourced or planned, not verified.**
 
-Most useful ready choices: curves `N-C2` (Frenet frame, Frenet–Serret, helix); Rupert `N-R2`
+Most useful ready choices: curves `N-C2` unit 2 (Frenet frame, Frenet–Serret); Rupert `N-R2`
 (shadow-containment checker) and `N-R3` (exact rational rotations).
 
 ## 1. Goal registry
@@ -63,7 +65,7 @@ Most useful ready choices: curves `N-C2` (Frenet frame, Frenet–Serret, helix);
 | `N-R7` | [rupert/N-R7-search-and-catalogue.md](rupert/N-R7-search-and-catalogue.md): untrusted passage search and catalogue pipeline | `G-R2`, `G-R3`, `Q-R5` | `N-R5` | moderate | exploratory | collect published passage data and vertex coordinates |
 | `N-R8` | open solids: search log and barriers | `G-R4` | `N-R7` | research | not created | only after `G-R2` is well under way |
 | `N-C1` | [curves/N-C1-foundations.md](curves/N-C1-foundations.md): regular curves, arc length, curvature | `G-C1`, `Q-C1`, `Q-C2` | none | moderate | verified (foundations) | rigid-motion invariance; independent review |
-| `N-C2` | Frenet frame, torsion, Frenet–Serret, Lagrange identity in ℝ³, helix, general reparametrization invariance, fundamental theorem of curves | `G-C1` | `N-C1` (compiled) | moderate to hard | ready to create | write the note: definitions of `N`, `B`, `τ` where `κ > 0` |
+| `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | unit 1 verified; unit 2 lean-ready | unit 2: Frenet–Serret for unit-speed curves |
 | `N-C3` | Fenchel and Fáry–Milnor | `G-C2` | `N-C2` | hard | not created | create after `N-C2` |
 
 Dependency graph (Rupert): `N-R1 → N-R2 → N-R5 → N-R7 → N-R8`, `N-R3 → N-R5`,
@@ -81,7 +83,7 @@ unverified.
 | Scope | full startup audit (first audit of this checkout) |
 | Kernel coverage | complete: the only kernel is `Kernel/Example.lean` (`OscParams`, `energy`, `OscillatorLaw`, `energy_nonneg`, `hasDerivAt_energy`, `energy_conserved`, `potential_le_energy`), each reviewed by hand. The law has the sanity triad (`free_velocity_const`, `instOscillatorLawCos`, `not_oscillatorLaw_exp`) and risk-specific checks for time-translation and linearity (`OscillatorLaw.shift`, `.add`, `.smul` in `Bridge/Example`) and a rejected certificate fixture (`initialStates_not_le_small`). No kernel findings. |
 | Commands run | `scripts/setup.sh --no-build` (Lean toolchain `v4.36.0` installed by elan, Mathlib cache 9117 files fetched): ok. `lake build`: ok, 6528 jobs, no warnings. `lake env lean scripts/check_axioms.lean`: passed for 5924 declarations (standard axioms only). Repository search for `axiom`/`sorry`/`admit`/`decide` variants: only metaprogramming uses of `Decidable.decide` and the task server's `sorry` detection, no uses in proofs. `lake build theory_loop theory_server` after `F-1`: ok, 9789 jobs, with the 7 pre-existing warnings of `F-2`. |
-| Open findings | `F-2` (low), `F-R1` (medium, documented), `F-R2` (low, documented), `F-C1`, `F-C2` (low, documented in `N-C1`). See below. |
+| Open findings | `F-2` (low), `F-R1` (medium, documented), `F-R2` (low, documented), `F-C1`, `F-C2` (low, documented in `N-C1`), `F-C3`, `F-C4` (low, documented in `N-C2`). See below. |
 | Missing sanity checks | none for the existing kernel |
 
 Findings:
@@ -100,6 +102,10 @@ Findings:
 - `F-C1` (low, open): curves are maps on all of `ℝ`; arcs on `[a, b]` need an extension or a
   `ContDiffOn` variant.
 - `F-C2` (low, open): reparametrization invariance is compiled only for affine reparametrizations.
+- `F-C3` (low, open): torsion needs `C³`; `IsRegularCurve` gives only `C²`. Torsion theorems must
+  assume `C³`.
+- `F-C4` (low, documented): torsion sign follows Pressley (`B' = −τN`); do Carmo has the opposite
+  sign.
 
 ## 5. Corrections and assumption ledger
 
@@ -135,7 +141,8 @@ Ladder: rational-coordinate solids (cube, tetrahedron, octahedron) → quadratic
 solids).
 
 **Curves.** Frontier: definitions, unit-speed curvature formula, line/circle/cusp sanity, affine
-reparametrization and scaling invariance. Ladder: plane curves (signed curvature, turning) → space
+reparametrization and scaling invariance, cross-product curvature, torsion, helix, planar curves
+have zero torsion. Ladder: plane curves (signed curvature, turning) → space
 curves (Frenet frame, torsion) → global theorems (Fenchel, Fáry–Milnor).
 
 ## 7. Work selection
@@ -157,7 +164,7 @@ Current priority order (provisional):
 3. `N-R2`: the checker; unblocks every passage.
 4. `N-R5`: the first end-to-end certificate (cube), which tests the whole pipeline.
 5. `N-R4`, then `N-R6` and `N-R7`.
-6. Curves (user's current focus): `N-C2` next.
+6. Curves (user's current focus): `N-C2` unit 2 (Frenet–Serret) next.
 
 ## 8. Running a work unit
 
@@ -214,6 +221,12 @@ dependency is backed by the recorded level of evidence.
   `κ = 1/r` and length `2πr`, cusp not regular, affine reparametrization and scaling invariance).
   `lake build`: no warnings. Axiom audit passed for 6026 declarations. Self-review found `F-C1`,
   `F-C2`. Next ready: `N-C2`.
+- **2026-12-02: `N-C2` unit 1 (space curves).** Compiled `Kernel/SpaceCurves.lean` (`vec3`,
+  coordinate derivative rule, `cross` equal to Mathlib's `crossProduct`, Lagrange's identity,
+  `κ = ‖γ' × γ''‖/‖γ'‖³`, torsion) and `Sanity/SpaceCurves.lean` (helix `κ = a/(a²+b²)`,
+  `τ = b/(a²+b²)`; zero pitch gives the circle; plane curves have `τ = 0`; mirror image flips `τ`).
+  `lake build`: no warnings. Axiom audit passed for 6072 declarations. Findings `F-C3`, `F-C4`.
+  Next ready: `N-C2` unit 2.
 
 ## 12. Implementation and workstation log
 

@@ -18,3 +18,6 @@ a **counterexample** (the law excludes something).
 - [`Curves.lean`](Curves.lean): for `Kernel/Curves`, lines have curvature `0`, the arc-length circle
   of radius `r` has curvature `1 / r` and length `2πr`, the cusp is not regular, and curvature is
   invariant under affine reparametrization and scales like inverse length.
+- [`SpaceCurves.lean`](SpaceCurves.lean): for `Kernel/SpaceCurves`, the helix has curvature
+  `a / (a² + b²)` and torsion `b / (a² + b²)`; with zero pitch it is a circle (curvature `1 / a`,
+  torsion `0`); plane curves have torsion `0`; mirror images flip the sign of torsion.

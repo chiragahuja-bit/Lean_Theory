@@ -51,11 +51,13 @@ public import LeanTheory.Elaborate
 public import LeanTheory.Kernel.Curves
 public import LeanTheory.Kernel.Example
 public import LeanTheory.Kernel.Rupert
+public import LeanTheory.Kernel.SpaceCurves
 public import LeanTheory.ResponseExt
 public import LeanTheory.Sanity.Curves
 public import LeanTheory.Sanity.Example
 public import LeanTheory.Sanity.QuasisymmetryNotSymmetry
 public import LeanTheory.Sanity.Rupert
+public import LeanTheory.Sanity.SpaceCurves
 public import LeanTheory.SubsetSum
 public import LeanTheory.TaskHandlers
 public import LeanTheory.Theory.Fields.FieldLineExistence
