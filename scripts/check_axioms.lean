@@ -94,3 +94,14 @@ run_cmd do
 #print axioms LeanTheory.Curves.torsion_helix_neg
 #print axioms LeanTheory.Curves.curvature_helix_neg
 #print axioms LeanTheory.Curves.torsion_eq_zero_of_planar
+#print axioms LeanTheory.Curves.frame_expansion
+#print axioms LeanTheory.Curves.HasDerivAt.cross
+#print axioms LeanTheory.Curves.frenet_orthonormal
+#print axioms LeanTheory.Curves.hasDerivAt_tangent
+#print axioms LeanTheory.Curves.hasDerivAt_normal
+#print axioms LeanTheory.Curves.hasDerivAt_binormal
+#print axioms LeanTheory.Curves.frenet_serret
+#print axioms LeanTheory.Curves.normal_helix
+#print axioms LeanTheory.Curves.binormal_helix
+#print axioms LeanTheory.Curves.frenet_serret_helix
+#print axioms LeanTheory.Curves.not_norm_normal_line

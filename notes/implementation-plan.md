@@ -19,12 +19,14 @@ Two tracks, seeded 2026-12-02.
 **Verified foundation:** the template's worked example and certificate toolkit, plus the Rupert
 kernel (`Kernel/Rupert.lean`: `IsRupert`, `ScaledRupert`, vertex reductions) and its sanity
 checks (`Sanity/Rupert.lean`). No solid is certified Rupert yet. Curves: definitions (regular curve, arc length, dimension-free
-curvature), the space-curve formulas (cross product, Lagrange's identity, torsion) and sanity
-checks compile, including the helix (`Kernel/Curves`, `Kernel/SpaceCurves`, `Sanity/Curves`,
+curvature), the space-curve formulas (cross product, Lagrange's identity, torsion), the
+Frenet–Serret equations for unit-speed curves (`Theory/Curves/Frenet`) and sanity checks compile,
+including the helix (`Kernel/Curves`, `Kernel/SpaceCurves`, `Sanity/Curves`,
 `Sanity/SpaceCurves`).
 **Everything below about Rupert or curves is sourced or planned, not verified.**
 
-Most useful ready choices: curves `N-C2` unit 2 (Frenet frame, Frenet–Serret); Rupert `N-R2`
+Most useful ready choices: curves: start `N-C3` (Fenchel) or finish `N-C2` (general speed,
+reparametrization invariance, fundamental theorem); Rupert `N-R2`
 (shadow-containment checker) and `N-R3` (exact rational rotations).
 
 ## 1. Goal registry
@@ -65,7 +67,7 @@ Most useful ready choices: curves `N-C2` unit 2 (Frenet frame, Frenet–Serret);
 | `N-R7` | [rupert/N-R7-search-and-catalogue.md](rupert/N-R7-search-and-catalogue.md): untrusted passage search and catalogue pipeline | `G-R2`, `G-R3`, `Q-R5` | `N-R5` | moderate | exploratory | collect published passage data and vertex coordinates |
 | `N-R8` | open solids: search log and barriers | `G-R4` | `N-R7` | research | not created | only after `G-R2` is well under way |
 | `N-C1` | [curves/N-C1-foundations.md](curves/N-C1-foundations.md): regular curves, arc length, curvature | `G-C1`, `Q-C1`, `Q-C2` | none | moderate | verified (foundations) | rigid-motion invariance; independent review |
-| `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | unit 1 verified; unit 2 lean-ready | unit 2: Frenet–Serret for unit-speed curves |
+| `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | units 1–2 verified (unit-speed Frenet–Serret) | general speed; invariance; unit 3 |
 | `N-C3` | Fenchel and Fáry–Milnor | `G-C2` | `N-C2` | hard | not created | create after `N-C2` |
 
 Dependency graph (Rupert): `N-R1 → N-R2 → N-R5 → N-R7 → N-R8`, `N-R3 → N-R5`,
@@ -164,7 +166,7 @@ Current priority order (provisional):
 3. `N-R2`: the checker; unblocks every passage.
 4. `N-R5`: the first end-to-end certificate (cube), which tests the whole pipeline.
 5. `N-R4`, then `N-R6` and `N-R7`.
-6. Curves (user's current focus): `N-C2` unit 2 (Frenet–Serret) next.
+6. Curves (user's current focus): `N-C3` (Fenchel) or the rest of `N-C2`.
 
 ## 8. Running a work unit
 
@@ -227,6 +229,12 @@ dependency is backed by the recorded level of evidence.
   `τ = b/(a²+b²)`; zero pitch gives the circle; plane curves have `τ = 0`; mirror image flips `τ`).
   `lake build`: no warnings. Axiom audit passed for 6072 declarations. Findings `F-C3`, `F-C4`.
   Next ready: `N-C2` unit 2.
+- **2026-12-02: `N-C2` unit 2 (Frenet–Serret).** Compiled `Theory/Curves/Frenet.lean`: Frenet
+  frame, orthonormality, and `frenet_serret` (`T' = κN`, `N' = −κT + τB`, `B' = −τN`) for
+  unit-speed `C³` curves at points with `κ > 0`. Sanity: the unit-speed helix satisfies all
+  hypotheses (`κ = a`, `τ = b`), with explicit `N` and `B`; on a line `N = 0`, so `κ > 0` is
+  necessary. `lake build`: no warnings. Axiom audit passed for 6137 declarations. Next ready:
+  `N-C3` (Fenchel) or the general-speed and invariance parts of `N-C2`.
 
 ## 12. Implementation and workstation log
 

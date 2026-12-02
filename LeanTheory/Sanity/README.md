@@ -21,3 +21,6 @@ a **counterexample** (the law excludes something).
 - [`SpaceCurves.lean`](SpaceCurves.lean): for `Kernel/SpaceCurves`, the helix has curvature
   `a / (a² + b²)` and torsion `b / (a² + b²)`; with zero pitch it is a circle (curvature `1 / a`,
   torsion `0`); plane curves have torsion `0`; mirror images flip the sign of torsion.
+- [`Frenet.lean`](Frenet.lean): for `Theory/Curves/Frenet`, the unit-speed helix satisfies every
+  hypothesis of `frenet_serret` with `κ = a`, `τ = b`; its normal points at the axis; on a line
+  the normal is `0`, so the hypothesis `κ > 0` is necessary.

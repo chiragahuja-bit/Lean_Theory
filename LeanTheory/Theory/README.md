@@ -38,3 +38,9 @@ depend on a kernel law.
 | `LieGradient` | The Lie-derivative/gradient commutator |
 | `InvariantBarrier` | Invariant level sets as all-time Grönwall barriers |
 | `FieldLineExistence` | Global existence and uniqueness of solutions trapped in a compact set |
+
+## Curves/ — differential geometry of curves
+
+| Module | Content |
+| --- | --- |
+| `Frenet` | Frenet frame `T, N, B`, its orthonormality, and the Frenet–Serret equations for unit-speed `C³` curves where `κ > 0` (`frenet_serret`); cross-product product rule; frame expansion identity |

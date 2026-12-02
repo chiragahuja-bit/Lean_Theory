@@ -95,7 +95,7 @@ theorem norm_cross_helix_sq (a b t : ℝ) :
   linear_combination a ^ 2 * b ^ 2 * sin_sq_add_cos_sq t
 
 /-- The helix is smooth. -/
-theorem contDiff_helix (a b : ℝ) : ContDiff ℝ 2 (helix a b) := by
+theorem contDiff_helix (a b : ℝ) {n : WithTop ℕ∞} : ContDiff ℝ n (helix a b) := by
   unfold helix
   simp only [vec3_eq_sum]
   exact (((contDiff_const.mul contDiff_cos).smul contDiff_const).add

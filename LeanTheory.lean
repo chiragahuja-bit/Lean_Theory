@@ -55,6 +55,7 @@ public import LeanTheory.Kernel.SpaceCurves
 public import LeanTheory.ResponseExt
 public import LeanTheory.Sanity.Curves
 public import LeanTheory.Sanity.Example
+public import LeanTheory.Sanity.Frenet
 public import LeanTheory.Sanity.QuasisymmetryNotSymmetry
 public import LeanTheory.Sanity.Rupert
 public import LeanTheory.Sanity.SpaceCurves
@@ -93,6 +94,7 @@ public import LeanTheory.Theory.Stability.BlockBounds
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam
+public import LeanTheory.Theory.Curves.Frenet
 
 /-!
 # LeanTheory: template library
