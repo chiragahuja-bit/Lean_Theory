@@ -26,8 +26,8 @@ including the helix (`Kernel/Curves`, `Kernel/SpaceCurves`, `Sanity/Curves`,
 (`Theory/Curves/Fenchel.fenchel_of_sphereLemma`, **conditional**).
 **Everything below about Rupert or curves is sourced or planned, not verified.**
 
-Most useful ready choices: curves: `N-C3` step SL1 (angle ≤ arc length on the sphere), then
-SL2–SL5 to make Fenchel unconditional; Rupert `N-R2`
+Most useful ready choices: curves: `N-C3` steps SL2–SL5 (elementary; they make Fenchel
+unconditional, SL1 is done); Rupert `N-R2`
 (shadow-containment checker) and `N-R3` (exact rational rotations).
 
 ## 1. Goal registry
@@ -69,7 +69,7 @@ SL2–SL5 to make Fenchel unconditional; Rupert `N-R2`
 | `N-R8` | open solids: search log and barriers | `G-R4` | `N-R7` | research | not created | only after `G-R2` is well under way |
 | `N-C1` | [curves/N-C1-foundations.md](curves/N-C1-foundations.md): regular curves, arc length, curvature | `G-C1`, `Q-C1`, `Q-C2` | none | moderate | verified (foundations) | rigid-motion invariance; independent review |
 | `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | units 1–2 verified (unit-speed Frenet–Serret) | general speed; invariance; unit 3 |
-| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | reduction verified; Fenchel conditional on `SphereLemma`; SL1 is the barrier | prove SL1 (angle ≤ arc length on the sphere) |
+| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | reduction and SL1 verified; Fenchel conditional on `SphereLemma` | prove SL2–SL5, then `SphereLemma` and unconditional `fenchel` |
 
 Dependency graph (Rupert): `N-R1 → N-R2 → N-R5 → N-R7 → N-R8`, `N-R3 → N-R5`,
 `N-R1, N-R2 → N-R4 → N-R6`. Curves: `N-C1 → N-C2 → N-C3`.
@@ -167,7 +167,7 @@ Current priority order (provisional):
 3. `N-R2`: the checker; unblocks every passage.
 4. `N-R5`: the first end-to-end certificate (cube), which tests the whole pipeline.
 5. `N-R4`, then `N-R6` and `N-R7`.
-6. Curves (user's current focus): `N-C3` SL1, then SL2–SL5 (unconditional Fenchel).
+6. Curves (user's current focus): `N-C3` SL2–SL5 (unconditional Fenchel).
 
 ## 8. Running a work unit
 
@@ -244,6 +244,11 @@ dependency is backed by the recorded level of evidence.
   hypothesis of `SphereLemma` with length `2π` (not vacuous, sharp). Paper proof of the sphere
   lemma written in `N-C3` (SL1–SL5); SL1 (angle ≤ arc length) is the barrier. `lake build`: no
   warnings. Axiom audit passed for 6177 declarations.
+- **2026-12-02: `N-C3` SL1 (angle ≤ arc length).** Compiled `Theory/Curves/SphereAngle.lean`:
+  `angle_le_integral_norm_deriv` for `C¹` curves on the unit sphere of a complete inner product
+  space (local cos estimate, chord ≤ arc, partition with the angle triangle inequality, limit).
+  Sanity: equality on great circles; the chord bound alone is too weak for antipodal points.
+  `lake build`: no warnings. Axiom audit passed for 6198 declarations. Next: SL2–SL5.
 
 ## 12. Implementation and workstation log
 

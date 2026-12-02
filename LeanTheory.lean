@@ -61,6 +61,7 @@ public import LeanTheory.Sanity.Frenet
 public import LeanTheory.Sanity.QuasisymmetryNotSymmetry
 public import LeanTheory.Sanity.Rupert
 public import LeanTheory.Sanity.SpaceCurves
+public import LeanTheory.Sanity.SphereAngle
 public import LeanTheory.SubsetSum
 public import LeanTheory.TaskHandlers
 public import LeanTheory.Theory.Fields.FieldLineExistence
@@ -98,6 +99,7 @@ public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam
 public import LeanTheory.Theory.Curves.Fenchel
 public import LeanTheory.Theory.Curves.Frenet
+public import LeanTheory.Theory.Curves.SphereAngle
 
 /-!
 # LeanTheory: template library

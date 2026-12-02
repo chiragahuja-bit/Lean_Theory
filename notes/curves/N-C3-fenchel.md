@@ -10,14 +10,14 @@
 | Addresses | `G-C2` |
 | Depends on | `N-C1` (compiled: `curvature`, `IsRegularCurve`, `curvatureRadicand`), `N-C2` (compiled: `HasDerivAt.inv_norm`) |
 | Dependency requirement | compiled definitions and derivative lemmas |
-| Produces | `Kernel/ClosedCurves.lean`, `Theory/Curves/Fenchel.lean`, `Sanity/Fenchel.lean` (compiled); the sphere lemma (open) |
-| Difficulty | hard: the sphere lemma needs "angle ≤ arc length" on the sphere |
-| Status | Fenchel **conditional** on `SphereLemma` (compiled); sphere lemma proof-ready on paper except step SL1 |
-| Implementation status | reduction complete; sphere lemma not started |
+| Produces | `Kernel/ClosedCurves.lean`, `Theory/Curves/Fenchel.lean`, `Sanity/Fenchel.lean`, `Theory/Curves/SphereAngle.lean` (SL1), `Sanity/SphereAngle.lean` (compiled); SL2–SL5 (open) |
+| Difficulty | hard part (SL1) done; SL2–SL5 elementary |
+| Status | Fenchel **conditional** on `SphereLemma` (compiled); SL1 verified; SL2–SL5 proof-ready |
+| Implementation status | reduction and SL1 complete; SL2–SL5 not started |
 | Implementation evidence | `Theory/Curves/Fenchel.lean` |
-| Lean evidence | `LeanTheory.Curves.{IsClosedCurve, totalCurvature, hasDerivAt_unitTangent, norm_deriv_unitTangent, totalCurvature_eq_tantrix_length, deriv_periodic, unitTangent_periodic, norm_unitTangent, tantrix_meets_great_circle, tantrix_not_in_open_hemisphere, contDiff_unitTangent, SphereLemma, fenchel_of_sphereLemma}`; sanity: `isClosedCurve_circle`, `totalCurvature_circle`, `fenchel_sharp`, `sphereLemma_hypotheses_sharp` |
+| Lean evidence | `LeanTheory.Curves.{IsClosedCurve, totalCurvature, hasDerivAt_unitTangent, norm_deriv_unitTangent, totalCurvature_eq_tantrix_length, deriv_periodic, unitTangent_periodic, norm_unitTangent, tantrix_meets_great_circle, tantrix_not_in_open_hemisphere, contDiff_unitTangent, SphereLemma, fenchel_of_sphereLemma}`; sanity: `isClosedCurve_circle`, `totalCurvature_circle`, `fenchel_sharp`, `sphereLemma_hypotheses_sharp`. SL1: `angle_le_one_add_mul_norm_sub`, `norm_sub_le_integral_norm_deriv`, `norm_sub_le_of_bound`, `angle_le_sum_angle`, `angle_le_one_add_mul_integral`, `angle_le_integral_norm_deriv`; sanity: `angle_eq_length_greatCircle`, `chord_lt_angle_antipodal` |
 | Audit evidence | self-review 2026-12-02; independent review not yet run |
-| Last updated | 2026-12-02: reduction to the sphere lemma compiled |
+| Last updated | 2026-12-02: SL1 (angle ≤ arc length on the sphere) compiled |
 
 ## Purpose and scope
 
@@ -94,3 +94,32 @@ argument. SL2–SL5 can be formalized in parallel, taking SL1 as a hypothesis.
 
 Proving SL1–SL5 yields an unconditional `fenchel`. Then Fáry–Milnor (`G-C2`) needs a
 Crofton-type or "every plane meets a knotted curve in four points" argument: a separate note.
+
+## Work log 2026-12-02: SL1 compiled
+
+`Theory/Curves/SphereAngle.lean`, `angle_le_integral_norm_deriv`: for `u : ℝ → E` `C¹` with
+`‖u t‖ = 1` and `a ≤ b`, `angle (u a) (u b) ≤ ∫ₐᵇ ‖u'‖`.
+
+Route taken (the partition route, not the arccos-derivative route, which breaks where `arccos` is
+not differentiable):
+
+1. Local estimate: for unit `x, y` with `‖x − y‖ ≤ η/2` (`0 < η ≤ 1`),
+   `angle x y ≤ (1 + η)‖x − y‖`, from `⟪x, y⟫ = 1 − ‖x − y‖²/2` and `Real.cos_bound`.
+2. Chord ≤ arc (`‖u t₂ − u t₁‖ ≤ ∫‖u'‖`) and chord ≤ `M (t₂ − t₁)` where `‖u'‖ ≤ M` on `[a, b]`.
+3. Equal partition into `N` pieces with every chord `≤ η/2`; Mathlib's
+   `InnerProductGeometry.angle_le_angle_add_angle` along the chain; sum the pieces with
+   `intervalIntegral.sum_integral_adjacent_intervals`. Result: `angle ≤ (1 + η) ∫ₐᵇ ‖u'‖`.
+4. Let `η → 0`.
+
+**Hypothesis added:** `[CompleteSpace E]` for steps 2–4 (the fundamental theorem of calculus for
+vector-valued functions). Every finite-dimensional space, `ℂ` and `ℝ³` included, is complete, so
+nothing of interest is lost; the final `fenchel` will carry `[CompleteSpace E]`.
+
+**Sanity** (`Sanity/SphereAngle.lean`): on the great circle `s ↦ e^{is}`, angle = arc length for
+`0 ≤ θ ≤ π` (the bound is sharp); antipodal points have chord `2 < π = angle`, so the trivial
+chord bound could not replace SL1.
+
+**Next:** SL2–SL5 (split the curve into two halves of equal length, show `p ≠ −q`, show the curve
+misses the great circle `(p + q)⊥`, conclude it lies in an open hemisphere). Then prove
+`SphereLemma E` for complete `E` and obtain an unconditional `fenchel`.
+

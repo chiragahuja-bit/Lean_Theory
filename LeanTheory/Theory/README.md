@@ -44,4 +44,5 @@ depend on a kernel law.
 | Module | Content |
 | --- | --- |
 | `Fenchel` | Tantrix speed `‖T'‖ = κ‖γ'‖`, total curvature = tantrix length, the tantrix meets every great circle, and Fenchel's theorem **conditional on** the stated `SphereLemma` (`fenchel_of_sphereLemma`) |
+| `SphereAngle` | On the unit sphere, angle ≤ arc length (`angle_le_integral_norm_deriv`, step SL1 of Fenchel), via a local cos estimate, chord ≤ arc, and the angle triangle inequality over a partition |
 | `Frenet` | Frenet frame `T, N, B`, its orthonormality, and the Frenet–Serret equations for unit-speed `C³` curves where `κ > 0` (`frenet_serret`); cross-product product rule; frame expansion identity |

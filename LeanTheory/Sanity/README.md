@@ -27,3 +27,5 @@ a **counterexample** (the law excludes something).
 - [`Fenchel.lean`](Fenchel.lean): the circle is closed with total curvature exactly `2π`
   (Fenchel is sharp), and the unit circle's tantrix satisfies every hypothesis of `SphereLemma`
   with length `2π` (the sphere lemma is not vacuous and is sharp).
+- [`SphereAngle.lean`](SphereAngle.lean): on a great circle the angle equals the arc length (SL1
+  is sharp); antipodal points have chord `2 < π = angle` (the chord bound alone is too weak).

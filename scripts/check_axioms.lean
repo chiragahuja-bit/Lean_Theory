@@ -115,3 +115,10 @@ run_cmd do
 #print axioms LeanTheory.Curves.totalCurvature_circle
 #print axioms LeanTheory.Curves.fenchel_sharp
 #print axioms LeanTheory.Curves.sphereLemma_hypotheses_sharp
+#print axioms LeanTheory.Curves.angle_le_one_add_mul_norm_sub
+#print axioms LeanTheory.Curves.norm_sub_le_integral_norm_deriv
+#print axioms LeanTheory.Curves.angle_le_sum_angle
+#print axioms LeanTheory.Curves.angle_le_one_add_mul_integral
+#print axioms LeanTheory.Curves.angle_le_integral_norm_deriv
+#print axioms LeanTheory.Curves.angle_eq_length_greatCircle
+#print axioms LeanTheory.Curves.chord_lt_angle_antipodal
