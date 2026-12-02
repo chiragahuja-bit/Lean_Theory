@@ -10,14 +10,14 @@
 | Addresses | `G-C2` |
 | Depends on | `N-C1` (compiled: `curvature`, `IsRegularCurve`, `curvatureRadicand`), `N-C2` (compiled: `HasDerivAt.inv_norm`) |
 | Dependency requirement | compiled definitions and derivative lemmas |
-| Produces | `Kernel/ClosedCurves.lean`, `Theory/Curves/Fenchel.lean`, `Sanity/Fenchel.lean`, `Theory/Curves/SphereAngle.lean` (SL1), `Sanity/SphereAngle.lean` (compiled); SL2–SL5 (open) |
-| Difficulty | hard part (SL1) done; SL2–SL5 elementary |
-| Status | Fenchel **conditional** on `SphereLemma` (compiled); SL1 verified; SL2–SL5 proof-ready |
-| Implementation status | reduction and SL1 complete; SL2–SL5 not started |
+| Produces | `Kernel/ClosedCurves.lean`, `Theory/Curves/Fenchel.lean`, `Sanity/Fenchel.lean`, `Theory/Curves/SphereAngle.lean` (SL1), `Sanity/SphereAngle.lean`, `Theory/Curves/FenchelTheorem.lean` (sphere lemma, **Fenchel**), `Sanity/FenchelTheorem.lean` (all compiled) |
+| Difficulty | hard (done) |
+| Status | **verified**: `fenchel` compiled, unconditional (assumes only `[CompleteSpace E]`) |
+| Implementation status | complete |
 | Implementation evidence | `Theory/Curves/Fenchel.lean` |
-| Lean evidence | `LeanTheory.Curves.{IsClosedCurve, totalCurvature, hasDerivAt_unitTangent, norm_deriv_unitTangent, totalCurvature_eq_tantrix_length, deriv_periodic, unitTangent_periodic, norm_unitTangent, tantrix_meets_great_circle, tantrix_not_in_open_hemisphere, contDiff_unitTangent, SphereLemma, fenchel_of_sphereLemma}`; sanity: `isClosedCurve_circle`, `totalCurvature_circle`, `fenchel_sharp`, `sphereLemma_hypotheses_sharp`. SL1: `angle_le_one_add_mul_norm_sub`, `norm_sub_le_integral_norm_deriv`, `norm_sub_le_of_bound`, `angle_le_sum_angle`, `angle_le_one_add_mul_integral`, `angle_le_integral_norm_deriv`; sanity: `angle_eq_length_greatCircle`, `chord_lt_angle_antipodal` |
+| Lean evidence | `LeanTheory.Curves.{IsClosedCurve, totalCurvature, hasDerivAt_unitTangent, norm_deriv_unitTangent, totalCurvature_eq_tantrix_length, deriv_periodic, unitTangent_periodic, norm_unitTangent, tantrix_meets_great_circle, tantrix_not_in_open_hemisphere, contDiff_unitTangent, SphereLemma, fenchel_of_sphereLemma}`; sanity: `isClosedCurve_circle`, `totalCurvature_circle`, `fenchel_sharp`, `sphereLemma_hypotheses_sharp`. SL1: `angle_le_one_add_mul_norm_sub`, `norm_sub_le_integral_norm_deriv`, `norm_sub_le_of_bound`, `angle_le_sum_angle`, `angle_le_one_add_mul_integral`, `angle_le_integral_norm_deriv`; sanity: `angle_eq_length_greatCircle`, `chord_lt_angle_antipodal`. Final: `angle_add_angle_eq_pi_of_inner_add`, `sphereLemma`, **`fenchel`**; sanity: `fenchel_E3`, `fenchel_complex`, `fenchel_circle`, `isClosedCurve_circle_twice`, `totalCurvature_circle_twice` |
 | Audit evidence | self-review 2026-12-02; independent review not yet run |
-| Last updated | 2026-12-02: SL1 (angle ≤ arc length on the sphere) compiled |
+| Last updated | 2026-12-02: Fenchel's theorem compiled |
 
 ## Purpose and scope
 
@@ -122,4 +122,36 @@ chord bound could not replace SL1.
 **Next:** SL2–SL5 (split the curve into two halves of equal length, show `p ≠ −q`, show the curve
 misses the great circle `(p + q)⊥`, conclude it lies in an open hemisphere). Then prove
 `SphereLemma E` for complete `E` and obtain an unconditional `fenchel`.
+
+## Work log 2026-12-02: Fenchel's theorem compiled
+
+`Theory/Curves/FenchelTheorem.lean`:
+
+```
+theorem fenchel [CompleteSpace E] {γ : ℝ → E} (hγ : IsRegularCurve γ) {L : ℝ}
+    (hcl : IsClosedCurve γ L) : 2 * π ≤ totalCurvature γ 0 L
+```
+
+**Scope statement.** For every complete real inner product space `E` (so `ℝ³`, `ℂ`, every `ℝⁿ`),
+every `γ : ℝ → E` that is `C²` with `γ' ≠ 0` everywhere and `L`-periodic (`L > 0`) satisfies
+`2π ≤ ∫₀ᴸ κ(t)‖γ'(t)‖ dt`, with `κ` the dimension-free curvature of `Kernel/Curves`. Curves
+traversed several times are allowed (`L` need not be the minimal period). Not covered: the equality
+case (planar convex curves), piecewise-smooth curves, curves defined only on `[0, L]` (they must be
+given as periodic maps on `ℝ`, finding `F-C1`).
+
+**Sphere lemma** (`sphereLemma`), simplified from the plan: SL3 (`p ≠ −q`) and SL5 (the
+intermediate value argument) were not needed. The hypothesis "meets every great circle" directly
+gives a point `x` on the great circle orthogonal to `p + q` (even if `p + q = 0`), where
+`angle p x + angle x q = π` (`angle_add_angle_eq_pi_of_inner_add`), contradicting SL1 on the arc
+containing `x`.
+
+**Sanity:** `fenchel` applies in `ℝ³` and `ℂ` (instances found automatically); it agrees with the
+circle's exact total curvature `2π`; the doubly traversed circle (total curvature `4π`) is
+admitted, so `IsClosedCurve` does not secretly require a minimal period.
+
+**Novelty claim (with care):** as far as searched on 2026-12-02 (Mathlib, TauCeti, web search),
+no prior formal proof of Fenchel's theorem was found. This is not a guarantee.
+
+**Next for `G-C2`:** Fáry–Milnor (a knotted curve has total curvature `> 4π`). It needs a
+definition of knottedness; a separate note.
 

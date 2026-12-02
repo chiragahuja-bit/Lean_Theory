@@ -22,12 +22,12 @@ checks (`Sanity/Rupert.lean`). No solid is certified Rupert yet. Curves: definit
 curvature), the space-curve formulas (cross product, Lagrange's identity, torsion), the
 Frenet–Serret equations for unit-speed curves (`Theory/Curves/Frenet`) and sanity checks compile,
 including the helix (`Kernel/Curves`, `Kernel/SpaceCurves`, `Sanity/Curves`,
-`Sanity/SpaceCurves`). Fenchel's theorem is reduced, in compiled Lean, to one stated sphere lemma
-(`Theory/Curves/Fenchel.fenchel_of_sphereLemma`, **conditional**).
+`Sanity/SpaceCurves`). **Fenchel's theorem is proved** (`Theory/Curves/FenchelTheorem.fenchel`, unconditional,
+for complete inner product spaces).
 **Everything below about Rupert or curves is sourced or planned, not verified.**
 
-Most useful ready choices: curves: `N-C3` steps SL2–SL5 (elementary; they make Fenchel
-unconditional, SL1 is done); Rupert `N-R2`
+Most useful ready choices: curves: rest of `N-C2` (general speed, invariance, fundamental
+theorem) or Fáry–Milnor (new note); Rupert `N-R2`
 (shadow-containment checker) and `N-R3` (exact rational rotations).
 
 ## 1. Goal registry
@@ -39,7 +39,7 @@ unconditional, SL1 is done); Rupert `N-R2`
 | `G-R3` | **Certified Nieuwland bounds.** For each solid in `G-R1`/`G-R2`, a compiled lower bound `s ≤ nieuwland P` from an explicit passage of the scaled copy `s·P`. Match the best-known numerical values; any strict improvement is a new result. | supported by `G-R1`, `G-R2` | open | compiled bounds + comparison table with sources |
 | `G-R4` | **Open cases (long shot).** For any of the 10 solids whose Rupert status is open (`Q-R7`), either a certified passage or a recorded barrier from a documented search. | supported by `N-R7`, `N-R8` | open, not active | a compiled passage, or a search log |
 | `G-C1` | **Curve theory.** Regular curves in ℝ² and ℝ³: arc length, curvature, torsion, Frenet frame; Frenet–Serret equations; the fundamental theorem of curves; sanity on lines, circles and helices. | supported by `N-C1`–`N-C3` | active | compiled declarations + sanity triad |
-| `G-C2` | **Total-curvature theorems.** Fenchel (a closed space curve has total curvature ≥ 2π) and Fáry–Milnor (a knotted one has total curvature > 4π). | supported by `G-C1`, `N-C3` | active (Fenchel reduced to `SphereLemma`) | compiled declarations |
+| `G-C2` | **Total-curvature theorems.** Fenchel (a closed space curve has total curvature ≥ 2π) and Fáry–Milnor (a knotted one has total curvature > 4π). | supported by `G-C1`, `N-C3` | Fenchel **achieved** (`fenchel`); Fáry–Milnor open | compiled declarations |
 
 ## 2. Question registry
 
@@ -69,7 +69,7 @@ unconditional, SL1 is done); Rupert `N-R2`
 | `N-R8` | open solids: search log and barriers | `G-R4` | `N-R7` | research | not created | only after `G-R2` is well under way |
 | `N-C1` | [curves/N-C1-foundations.md](curves/N-C1-foundations.md): regular curves, arc length, curvature | `G-C1`, `Q-C1`, `Q-C2` | none | moderate | verified (foundations) | rigid-motion invariance; independent review |
 | `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | units 1–2 verified (unit-speed Frenet–Serret) | general speed; invariance; unit 3 |
-| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | reduction and SL1 verified; Fenchel conditional on `SphereLemma` | prove SL2–SL5, then `SphereLemma` and unconditional `fenchel` |
+| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | **verified** (`fenchel`) | independent review; then Fáry–Milnor note |
 
 Dependency graph (Rupert): `N-R1 → N-R2 → N-R5 → N-R7 → N-R8`, `N-R3 → N-R5`,
 `N-R1, N-R2 → N-R4 → N-R6`. Curves: `N-C1 → N-C2 → N-C3`.
@@ -167,7 +167,7 @@ Current priority order (provisional):
 3. `N-R2`: the checker; unblocks every passage.
 4. `N-R5`: the first end-to-end certificate (cube), which tests the whole pipeline.
 5. `N-R4`, then `N-R6` and `N-R7`.
-6. Curves (user's current focus): `N-C3` SL2–SL5 (unconditional Fenchel).
+6. Curves (user's current focus): Fenchel done; next the rest of `N-C2` or Fáry–Milnor.
 
 ## 8. Running a work unit
 
@@ -249,6 +249,12 @@ dependency is backed by the recorded level of evidence.
   space (local cos estimate, chord ≤ arc, partition with the angle triangle inequality, limit).
   Sanity: equality on great circles; the chord bound alone is too weak for antipodal points.
   `lake build`: no warnings. Axiom audit passed for 6198 declarations. Next: SL2–SL5.
+- **2026-12-02: `N-C3` complete: Fenchel's theorem.** Compiled `Theory/Curves/FenchelTheorem.lean`:
+  `sphereLemma` (simplified: no `p ≠ −q` step needed) and **`fenchel`**: in a complete real inner
+  product space every closed regular `C²` curve has total curvature `≥ 2π`. Sanity: applies in
+  `ℝ³` and `ℂ`; equality for the circle; the doubly traversed circle gives `4π`. `lake build`: no
+  warnings. Axiom audit passed for 6207 declarations (`fenchel` uses only the standard axioms).
+  No prior formal proof found in our searches. `G-C2`: Fenchel achieved, Fáry–Milnor open.
 
 ## 12. Implementation and workstation log
 

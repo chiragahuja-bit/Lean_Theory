@@ -29,3 +29,5 @@ a **counterexample** (the law excludes something).
   with length `2π` (the sphere lemma is not vacuous and is sharp).
 - [`SphereAngle.lean`](SphereAngle.lean): on a great circle the angle equals the arc length (SL1
   is sharp); antipodal points have chord `2 < π = angle` (the chord bound alone is too weak).
+- [`FenchelTheorem.lean`](FenchelTheorem.lean): `fenchel` applies in `ℝ³` and `ℂ`; agrees with the
+  circle's exact value `2π`; the circle traversed twice has total curvature `4π`.

@@ -57,6 +57,7 @@ public import LeanTheory.ResponseExt
 public import LeanTheory.Sanity.Curves
 public import LeanTheory.Sanity.Example
 public import LeanTheory.Sanity.Fenchel
+public import LeanTheory.Sanity.FenchelTheorem
 public import LeanTheory.Sanity.Frenet
 public import LeanTheory.Sanity.QuasisymmetryNotSymmetry
 public import LeanTheory.Sanity.Rupert
@@ -98,6 +99,7 @@ public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam
 public import LeanTheory.Theory.Curves.Fenchel
+public import LeanTheory.Theory.Curves.FenchelTheorem
 public import LeanTheory.Theory.Curves.Frenet
 public import LeanTheory.Theory.Curves.SphereAngle
 
