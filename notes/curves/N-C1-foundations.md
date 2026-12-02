@@ -21,6 +21,8 @@
 
 ## Purpose and scope
 
+(Original plan, superseded by the work log below: curves are now `γ : ℝ → E` in any real inner
+product space, `IsRegularCurve` is `C²`, and curvature uses the dimension-free formula.)
 Set up the basic objects for `G-C1`: a regular curve `γ : ℝ → ℝ³` (`C³` with `γ' ≠ 0`), arc
 length, the unit tangent `T = γ'/|γ'|`, curvature `κ = |γ' × γ''| / |γ'|³`, and, where `κ > 0`,
 the normal `N`, binormal `B = T × N` and torsion `τ`.

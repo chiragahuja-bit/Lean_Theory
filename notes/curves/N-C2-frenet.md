@@ -25,7 +25,7 @@ Complete the local theory of space curves for `G-C1`:
 
 - **Unit 1 (done):** the cross product on `ℝ³`, Lagrange's identity, the textbook curvature
   formula, torsion, and the helix as the main instance.
-- **Unit 2 (next):** the Frenet frame `T, N, B` where `κ > 0` and the Frenet–Serret equations
+- **Unit 2 (unit-speed case done; general speed open):** the Frenet frame `T, N, B` where `κ > 0` and the Frenet–Serret equations
   `T' = κ‖γ'‖N`, `N' = ‖γ'‖(−κT + τB)`, `B' = −τ‖γ'‖N`. Plus invariance of `κ` and `τ` under every
   `C³` reparametrization (finding `F-C2`) and under rigid motions.
 - **Unit 3:** the fundamental theorem of curves (existence via ODEs, uniqueness up to rigid motion).

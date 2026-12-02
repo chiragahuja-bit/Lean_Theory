@@ -26,7 +26,8 @@ a closed curve on the unit sphere:
 
 `fenchel_of_sphereLemma` proves Fenchel's theorem from `SphereLemma E`. So Fenchel's theorem is
 reduced, in compiled Lean, to the sphere lemma; proving the sphere lemma is the remaining work
-(`N-C3`). Until then every Fenchel statement here is **conditional**.
+(`N-C3`). The sphere lemma is proved in `Theory/Curves/FenchelTheorem` (`sphereLemma`), which
+also states the unconditional `fenchel`; the statements in this file remain conditional.
 -/
 
 @[expose] public section

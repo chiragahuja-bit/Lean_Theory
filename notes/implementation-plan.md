@@ -69,7 +69,7 @@ theorem) or Fáry–Milnor (new note); Rupert `N-R2`
 | `N-R8` | open solids: search log and barriers | `G-R4` | `N-R7` | research | not created | only after `G-R2` is well under way |
 | `N-C1` | [curves/N-C1-foundations.md](curves/N-C1-foundations.md): regular curves, arc length, curvature | `G-C1`, `Q-C1`, `Q-C2` | none | moderate | verified (foundations) | rigid-motion invariance; independent review |
 | `N-C2` | [curves/N-C2-frenet.md](curves/N-C2-frenet.md): cross product, torsion, helix (unit 1); Frenet frame, Frenet–Serret, reparametrization and rigid-motion invariance (unit 2); fundamental theorem (unit 3) | `G-C1` | `N-C1` (compiled) | moderate to hard | units 1–2 verified (unit-speed Frenet–Serret) | general speed; invariance; unit 3 |
-| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | **verified** (`fenchel`) | independent review; then Fáry–Milnor note |
+| `N-C3` | [curves/N-C3-fenchel.md](curves/N-C3-fenchel.md): Fenchel via the tantrix | `G-C2` | `N-C1`, `N-C2` (compiled) | hard | **verified** (`fenchel`), independently reviewed | Fáry–Milnor note |
 
 Dependency graph (Rupert): `N-R1 → N-R2 → N-R5 → N-R7 → N-R8`, `N-R3 → N-R5`,
 `N-R1, N-R2 → N-R4 → N-R6`. Curves: `N-C1 → N-C2 → N-C3`.
@@ -255,6 +255,11 @@ dependency is backed by the recorded level of evidence.
   `ℝ³` and `ℂ`; equality for the circle; the doubly traversed circle gives `4π`. `lake build`: no
   warnings. Axiom audit passed for 6207 declarations (`fenchel` uses only the standard axioms).
   No prior formal proof found in our searches. `G-C2`: Fenchel achieved, Fáry–Milnor open.
+- **2026-12-02: independent review of the curves track.** A fresh read-only reviewer found no
+  critical issues and no definition bugs; all headline statements (`curvature`, `torsion`,
+  `frenet_serret`, `angle_le_integral_norm_deriv`, `sphereLemma`, `fenchel`) checked correct.
+  Three stale-documentation findings fixed; notes recorded in `N-C3` (review section). Optional
+  open item: an ellipse sanity check for `totalCurvature` at non-unit speed.
 
 ## 12. Implementation and workstation log
 

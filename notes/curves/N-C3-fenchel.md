@@ -14,7 +14,7 @@
 | Difficulty | hard (done) |
 | Status | **verified**: `fenchel` compiled, unconditional (assumes only `[CompleteSpace E]`) |
 | Implementation status | complete |
-| Implementation evidence | `Theory/Curves/Fenchel.lean` |
+| Implementation evidence | `Theory/Curves/Fenchel.lean` (reduction), `Theory/Curves/SphereAngle.lean` (SL1), `Theory/Curves/FenchelTheorem.lean` (`sphereLemma`, `fenchel`) |
 | Lean evidence | `LeanTheory.Curves.{IsClosedCurve, totalCurvature, hasDerivAt_unitTangent, norm_deriv_unitTangent, totalCurvature_eq_tantrix_length, deriv_periodic, unitTangent_periodic, norm_unitTangent, tantrix_meets_great_circle, tantrix_not_in_open_hemisphere, contDiff_unitTangent, SphereLemma, fenchel_of_sphereLemma}`; sanity: `isClosedCurve_circle`, `totalCurvature_circle`, `fenchel_sharp`, `sphereLemma_hypotheses_sharp`. SL1: `angle_le_one_add_mul_norm_sub`, `norm_sub_le_integral_norm_deriv`, `norm_sub_le_of_bound`, `angle_le_sum_angle`, `angle_le_one_add_mul_integral`, `angle_le_integral_norm_deriv`; sanity: `angle_eq_length_greatCircle`, `chord_lt_angle_antipodal`. Final: `angle_add_angle_eq_pi_of_inner_add`, `sphereLemma`, **`fenchel`**; sanity: `fenchel_E3`, `fenchel_complex`, `fenchel_circle`, `isClosedCurve_circle_twice`, `totalCurvature_circle_twice` |
 | Audit evidence | self-review 2026-12-02; independent review not yet run |
 | Last updated | 2026-12-02: Fenchel's theorem compiled |
@@ -81,11 +81,12 @@ So only SL1 needs real new analysis; SL2–SL5 are elementary.
   hypotheses of `SphereLemma ℂ` with length exactly `2π` (`sphereLemma_hypotheses_sharp`: the
   sphere lemma is not vacuous and its constant is sharp).
 - Complete paper proof: SL2–SL5 given SL1. SL1: standard, proof plan above, not written in detail.
-- **Fenchel's theorem itself is not yet proved.** `fenchel_of_sphereLemma` is conditional.
+- **Fenchel's theorem is proved:** `fenchel` in `Theory/Curves/FenchelTheorem.lean` (see the work
+  log below). `fenchel_of_sphereLemma` is the conditional intermediate step.
 
 ## Difficulty, barriers and readiness
 
-SL1 is the barrier: Mathlib has the angle triangle inequality but, as far as searched, no
+(Historical, before SL1 was proved.) SL1 was the barrier: Mathlib has the angle triangle inequality but, as far as searched, no
 "length of a curve on the sphere ≥ angle between its endpoints". Smallest next step: prove the
 local estimate `angle x y ≤ ‖x − y‖ · (1 + O(‖x − y‖²))` for unit vectors, then the monotonicity
 argument. SL2–SL5 can be formalized in parallel, taking SL1 as a hypothesis.
@@ -150,8 +151,39 @@ circle's exact total curvature `2π`; the doubly traversed circle (total curvatu
 admitted, so `IsClosedCurve` does not secretly require a minimal period.
 
 **Novelty claim (with care):** as far as searched on 2026-12-02 (Mathlib, TauCeti, web search),
-no prior formal proof of Fenchel's theorem was found. This is not a guarantee.
+no prior formal proof of Fenchel's theorem was found. This is not a guarantee: the search did not
+cover other proof assistants (Isabelle/AFP, HOL Light, Coq/Rocq), and Lean projects outside
+Mathlib and TauCeti were searched only through the web.
 
 **Next for `G-C2`:** Fáry–Milnor (a knotted curve has total curvature `> 4π`). It needs a
 definition of knottedness; a separate note.
+
+## Independent review 2026-12-02
+
+A fresh reviewer (no access to the development discussion; read-only) reviewed the definitions and
+headline statements of `Kernel/Curves`, `Kernel/SpaceCurves`, `Kernel/ClosedCurves`,
+`Theory/Curves/*`, the curve sanity files and notes `N-C1`–`N-C3`, testing suspicions with scratch
+Lean files outside the repository.
+
+**Outcome: no critical issues, no definition bugs.** Checked and found correct: `curvature`
+(standard parametrization-free formula; equals `‖γ'×γ''‖/‖γ'‖³` in ℝ³), `curvature_eq_norm_of_unit_speed`,
+`norm_deriv_unitTangent`, `torsion` and `frenet_serret` (hypotheses satisfiable, `τ ≠ 0` exercised),
+`angle_le_integral_norm_deriv`, `sphereLemma`, `fenchel` (exactly Fenchel's theorem for closed
+regular `C²` curves, scope stated accurately), and the circle and helix sanity values (the helix
+binormal re-derived by hand). `#print axioms` for `fenchel`, `frenet_serret`,
+`angle_le_integral_norm_deriv`: standard axioms only. The reviewer also showed `fenchel` is
+vacuous (correctly) in dimension 1: no regular closed curve `ℝ → ℝ` exists.
+
+Findings and resolution:
+
+- Minor, **fixed**: stale text saying Fenchel was conditional (`Theory/Curves/Fenchel.lean`
+  module docstring; this note's "Claims" and "Barriers" sections and evidence row).
+- Minor, **fixed**: `N-C1` scope paragraph described the original ℝ³ / `C³` plan, not the code.
+- Minor, **fixed**: `N-C2` scope listed general-speed Frenet–Serret under unit 2 as if done.
+- Note, **recorded**: `[CompleteSpace E]` in `fenchel` is an artefact of the vector-valued
+  fundamental theorem of calculus; harmless for ℝⁿ and ℂ.
+- Note, **recorded**: the novelty search did not cover other proof assistants (now stated above).
+- Note, **open (optional)**: no sanity check computes `totalCurvature` for a non-unit-speed or
+  non-planar closed curve (for example an ellipse); the general-speed path is covered indirectly by
+  `norm_deriv_unitTangent` and the helix.
 
