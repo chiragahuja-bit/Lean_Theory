@@ -24,3 +24,6 @@ a **counterexample** (the law excludes something).
 - [`Frenet.lean`](Frenet.lean): for `Theory/Curves/Frenet`, the unit-speed helix satisfies every
   hypothesis of `frenet_serret` with `κ = a`, `τ = b`; its normal points at the axis; on a line
   the normal is `0`, so the hypothesis `κ > 0` is necessary.
+- [`Fenchel.lean`](Fenchel.lean): the circle is closed with total curvature exactly `2π`
+  (Fenchel is sharp), and the unit circle's tantrix satisfies every hypothesis of `SphereLemma`
+  with length `2π` (the sphere lemma is not vacuous and is sharp).

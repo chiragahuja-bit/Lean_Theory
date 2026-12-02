@@ -18,6 +18,8 @@ as an instance argument, so they hold for every object satisfying it.
 - [`SpaceCurves.lean`](SpaceCurves.lean): curves in `ℝ³` (`notes/curves/N-C2-frenet.md`).
   `vec3`, `cross` (equal to Mathlib's `crossProduct`), Lagrange's identity `norm_cross_sq`,
   `curvature_eq_norm_cross`, and `torsion`.
+- [`ClosedCurves.lean`](ClosedCurves.lean): `IsClosedCurve γ L` (period `L > 0`) and
+  `totalCurvature γ a b = ∫ κ ‖γ'‖` (`notes/curves/N-C3-fenchel.md`).
 
 Keep the kernel small, state in each module docstring that it is a kernel file, and give every
 law its sanity triad in `Sanity/`. See `notes/domain-libraries.md`.

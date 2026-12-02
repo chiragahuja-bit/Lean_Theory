@@ -105,3 +105,13 @@ run_cmd do
 #print axioms LeanTheory.Curves.binormal_helix
 #print axioms LeanTheory.Curves.frenet_serret_helix
 #print axioms LeanTheory.Curves.not_norm_normal_line
+#print axioms LeanTheory.Curves.norm_deriv_unitTangent
+#print axioms LeanTheory.Curves.totalCurvature_eq_tantrix_length
+#print axioms LeanTheory.Curves.tantrix_meets_great_circle
+#print axioms LeanTheory.Curves.tantrix_not_in_open_hemisphere
+#print axioms LeanTheory.Curves.contDiff_unitTangent
+#print axioms LeanTheory.Curves.fenchel_of_sphereLemma
+#print axioms LeanTheory.Curves.isClosedCurve_circle
+#print axioms LeanTheory.Curves.totalCurvature_circle
+#print axioms LeanTheory.Curves.fenchel_sharp
+#print axioms LeanTheory.Curves.sphereLemma_hypotheses_sharp
