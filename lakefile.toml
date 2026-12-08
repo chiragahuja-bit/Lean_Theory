@@ -5,6 +5,7 @@ defaultTargets = ["LeanTheory"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false # undeclared names are errors, as in Mathlib
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
