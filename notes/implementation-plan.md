@@ -260,6 +260,12 @@ dependency is backed by the recorded level of evidence.
   `frenet_serret`, `angle_le_integral_norm_deriv`, `sphereLemma`, `fenchel`) checked correct.
   Three stale-documentation findings fixed; notes recorded in `N-C3` (review section). Optional
   open item: an ellipse sanity check for `totalCurvature` at non-unit speed.
+- **2026-12-17: computer-assisted review checks.** On a fresh clone with `autoImplicit = false`:
+  `lake build` clean, axiom audit passed (6207 declarations), no forbidden tokens in the 15 new
+  files, `review/Probes.lean` compiles with only its two exercise `sorry`s, and 11 break tests
+  (wrong constants and signs in sanity values, `fenchel`, `frenet_serret`, SL1, Rupert) are all
+  rejected by Lean. Report: `review/COMPUTER_CHECKS.md`. Human reading of definitions and
+  statements still to do.
 
 ## 12. Implementation and workstation log
 
