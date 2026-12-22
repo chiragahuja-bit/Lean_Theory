@@ -48,10 +48,21 @@ public import LeanTheory.Certificates.ValidatedTrig
 public import LeanTheory.Certificates.ValidatedTrigFast
 public import LeanTheory.Certificates.WeightedEll1
 public import LeanTheory.Elaborate
+public import LeanTheory.Kernel.ClosedCurves
+public import LeanTheory.Kernel.Curves
 public import LeanTheory.Kernel.Example
+public import LeanTheory.Kernel.Rupert
+public import LeanTheory.Kernel.SpaceCurves
 public import LeanTheory.ResponseExt
+public import LeanTheory.Sanity.Curves
 public import LeanTheory.Sanity.Example
+public import LeanTheory.Sanity.Fenchel
+public import LeanTheory.Sanity.FenchelTheorem
+public import LeanTheory.Sanity.Frenet
 public import LeanTheory.Sanity.QuasisymmetryNotSymmetry
+public import LeanTheory.Sanity.Rupert
+public import LeanTheory.Sanity.SpaceCurves
+public import LeanTheory.Sanity.SphereAngle
 public import LeanTheory.SubsetSum
 public import LeanTheory.TaskHandlers
 public import LeanTheory.Theory.Fields.FieldLineExistence
@@ -87,6 +98,10 @@ public import LeanTheory.Theory.Stability.BlockBounds
 public import LeanTheory.Theory.Stability.Newcomb
 public import LeanTheory.Theory.Stability.RiccatiComparison
 public import LeanTheory.Theory.Stability.Suydam
+public import LeanTheory.Theory.Curves.Fenchel
+public import LeanTheory.Theory.Curves.FenchelTheorem
+public import LeanTheory.Theory.Curves.Frenet
+public import LeanTheory.Theory.Curves.SphereAngle
 
 /-!
 # LeanTheory: template library

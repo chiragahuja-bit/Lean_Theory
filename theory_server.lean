@@ -1,6 +1,6 @@
 import Std.Http
 import Lean.Meta
-import LeanTheory.Elaborate
+import LeanTheory
 
 /-!
 # The `theory_server` executable
