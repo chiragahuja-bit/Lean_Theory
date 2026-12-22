@@ -1,4 +1,71 @@
-# LeanTheory
+# Lean_Theory: curves and Rupert solids in Lean 4
+
+Chirag Ahuja's theory project, built from the
+[LeanTheory template](https://github.com/siddhartha-gadgil/LeanTheory) with an AI coding agent
+(Claude, credited as co-author in the commits). It has two tracks: the differential geometry of
+curves, and the Rupert property of convex solids. Everything listed as proved is checked by
+Lean, with no `sorry` and only the standard axioms.
+
+| Track | Proved | Open |
+| --- | --- | --- |
+| Curves | Fenchel's theorem; Frenet–Serret at unit speed; curvature and torsion of the circle and helix | general-speed Frenet formulas, invariance, the fundamental theorem of curves, Fáry–Milnor |
+| Rupert solids | the definition, its reduction to vertices, sanity checks | any passage for an actual solid (cube, tetrahedron, octahedron come first) |
+
+**Review status.** The [computer checks](review/COMPUTER_CHECKS.md) pass. The author's own reading
+of the definitions and statements against a textbook is still to do. The plan and open questions
+are in [notes/implementation-plan.md](notes/implementation-plan.md).
+
+### Result card: Fenchel's theorem
+
+- **Status:** proved.
+- **Declaration:** `LeanTheory.Curves.fenchel` in
+  [FenchelTheorem.lean](LeanTheory/Theory/Curves/FenchelTheorem.lean).
+
+  ```lean
+  theorem fenchel [CompleteSpace E] {γ : ℝ → E} (hγ : IsRegularCurve γ) {L : ℝ}
+      (hcl : IsClosedCurve γ L) : 2 * π ≤ totalCurvature γ 0 L
+  ```
+
+- **Conclusion:** every closed regular curve has total curvature at least 2π.
+- **Setting:** `E` is any complete real inner product space, so the plane, ℝ³ and every higher
+  dimension are covered.
+- **Assumptions:** `γ` is C² with nowhere-zero velocity, and periodic with period `L > 0`.
+- **Proof outline:** the unit tangent traces a closed curve on the unit sphere whose length is the
+  total curvature. That curve meets every great circle (Rolle's theorem). Split it into two arcs
+  of equal length with endpoints p and q, and take a point x where it meets the great circle
+  orthogonal to p + q. Then angle(p, x) + angle(x, q) = π, and angle is at most arc length, so the
+  arc through x has length at least π and the whole curve at least 2π.
+- **Example:** a circle has total curvature exactly 2π, so the constant is the best possible.
+- **Failure case:** without regularity the statement is false; a constant curve has total
+  curvature 0 (proved in [Probes.lean](review/Probes.lean)).
+- **Not covered:** the equality case (convex plane curves), and curves that are only piecewise
+  smooth.
+- **Novelty:** the theorem is classical (Fenchel, 1929). We found no earlier formal proof in
+  Mathlib, TauCeti or a web search, but did not search other proof assistants, so we do not claim
+  this is the first.
+
+### Result card: Frenet–Serret equations
+
+- **Status:** proved.
+- **Declaration:** `LeanTheory.Curves.frenet_serret` in
+  [Frenet.lean](LeanTheory/Theory/Curves/Frenet.lean).
+- **Conclusion:** T′ = κN, N′ = −κT + τB and B′ = −τN at the point `t`.
+- **Assumptions:** `γ : ℝ → ℝ³` is C³ and unit speed, and κ(t) > 0.
+- **Example:** the unit-speed helix, with its frame computed explicitly.
+- **Failure case:** on a straight line κ = 0 and the normal is not a unit vector, so κ > 0 is
+  needed for the frame.
+- **Not covered:** curves that are not unit speed.
+
+### Verify
+
+```bash
+scripts/setup.sh --check-axioms   # fetch Mathlib, build, audit the axioms
+python3 -I review/break_tests.py /tmp/break-tests   # Lean must reject 11 wrong statements
+```
+
+The rest of this README describes the template.
+
+## The LeanTheory template
 
 A general workspace for developing mathematical theory across science and engineering, with
 **Lean 4 as the validity gate**. Work may be autonomous or interactive: users can pose several
