@@ -155,6 +155,8 @@ margin depends on the exact constants `K_o`, the 17, the tag `p⁷` and the ampl
 at `C = p¹⁰`. The 128 family uses two lists. So Z-C4 likely needs the third list back (about 4
 variables) and a fresh constant computation, which may lose the thin margin. A realistic target
 is therefore about 132–135 variables, not 128, and that estimate is unverified.
+*Follow-up:* see `N-Z2-effective-128.md`. The naive port lands near 137; the refined target Z-C4′
+(Version 23's frame with an aligned single pole) is estimated at 133–136.
 
 ## What Lean can and cannot do here
 
