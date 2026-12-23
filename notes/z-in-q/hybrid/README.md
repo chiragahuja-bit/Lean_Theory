@@ -1,6 +1,6 @@
 # Hybrid candidate H133p (conjecture Z-C3)
 
-**Status: CANDIDATE. Not shown to define ℤ in ℚ.** The rows are quadratic, the count is exact,
+**Status: NOT VIABLE by Version 23's argument (2026-12-23, see "Verdict").** Not proved to fail either. The rows are quadratic, the count is exact,
 and the identities below are checked with SymPy. Protocol A: A2 done for the construction and
 the reductions below; A1 (independent audit) and A3 (theorem inventory) not done.
 
@@ -107,9 +107,32 @@ does not cancel it.
   "consumed" primes (as the 128 family's conic squareclasses do), and whether those can meet `M`
   or `193`.
 
+## Verdict (2026-12-23): Version 23's soundness proof does not carry over
+
+- Version 23's completeness construction (§`v23:finish`, "exterior" bullet) itself produces
+  witnesses where `c` has **positive odd valuation** at primes outside the designated set: where
+  `q = w(w−1)/(w−a)` has odd valuation, subject only to a local splitting condition. Lemma
+  `v23:weight` forces odd `v(c)` at the contact primes `M_j`, but no row keeps odd `v(c)` away
+  from the scalar primes `ℓ | M`.
+- At a prime where `v(c)` and `v(R)` are both odd, the merged pole's premise ("`v(d'R')` odd")
+  fails, so it gives nothing. The scalar conclusion at `ℓ` (`ℓ | z`, `t/z ≡ 1 mod ℓ`) is what
+  rules out a denominator `ℓ` in the input, so the proof breaks.
+- **Reason (parity count):** one pole tests one parity bit per prime, the parity of `v(b*)`.
+  Version 23 needs two independent bits at the scalar primes (for `c` and for `R`), and its rows
+  do not force them apart.
+- This is a failure of the **argument**, not a proof that H133p admits a non-integer. A real
+  counterexample would need a global rational solution for a non-integer input.
+
+**How the 128 family avoids this** (parent `one_conic_quartic129_20261206/README.md`, lines
+17–19 at Brox commit `b1b71f2`): its scalar weight is `c_s = c·L_s²`, a square multiple of `c`,
+and its conic rows force `v_p(c) = −δ` odd at every prime of odd `v_p(F)`. The two tests fire at
+the same primes with the same parity, and the terms of `S` occupy distinct valuation classes
+mod 4. **Its ineffectiveness comes from elsewhere**: the height step `B² ≪ 1 + h(t₀) + h(t₁) + h(F)`
+uses a "positive trace theorem" with an inexplicit constant, absorbed by taking `N` large.
+
 ## Next
 
-1. **(S′) first.** Find what Version 23's other rows force on `v_ℓ(c)` (the tower and contact
-   rows) and compare it with the primes where `v_ℓ(x86)` is odd. If some prime can have both odd,
-   look for an explicit masking witness: that would refute H133p.
-2. **(C2′)** against the "integer witnesses" construction (prime selection and CRT).
+Drop the product merge. The better route is the reverse direction (**Z-C4** in `N-Z1`): keep
+the 128 family's aligned single-pole design, and replace its ineffective height step with Version
+23's effective split-contact estimate (§V23.6). Not yet checked: whether that estimate applies to
+the 128's aggregate `A = ¼ Tr Σ x(Q_i)`, since the two systems' aggregate rows differ.

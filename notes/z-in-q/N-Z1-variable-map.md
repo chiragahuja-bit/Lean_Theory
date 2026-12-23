@@ -139,7 +139,16 @@ its pole test is merged. The 128 proof gets that step only for large ineffective
 independent scalar inputs) is a different setting but a warning. I have not built the hybrid, so
 I give no variable count.
 *Before working on it:* ask Brox whether this hybrid has been tried.
-*Built 2026-12-23:* candidate `hybrid/system133p.json` (133 variables, one pole on `(7/16)·b_ord·b_sc`, unproved); see `hybrid/README.md`.
+*Built 2026-12-23:* candidate `hybrid/system133p.json` (133 variables, one pole on `(7/16)·b_ord·b_sc`).
+*Verdict 2026-12-23:* not viable by Version 23's argument. One pole tests one parity bit per
+prime, and the rows let `c` and the scalar `R` both have odd valuation at a scalar prime. See
+`hybrid/README.md`.
+
+**Z-C4 (successor to Z-C3).** Make the 128 family effective: keep its aligned single-pole design
+(scalar weight `c·L_s²`, odd `v(c)` forced at scalar primes) and replace its ineffective height
+step (a "positive trace theorem" with an inexplicit constant) by Version 23's effective
+split-contact estimate (§V23.6). If it works, it gives a specified quartic with at most 128
+variables. *Not yet checked:* whether that estimate fits the 128's aggregate rows.
 
 ## What Lean can and cannot do here
 
