@@ -1,55 +1,97 @@
-# Hybrid candidate H133 (conjecture Z-C3)
+# Hybrid candidate H133p (conjecture Z-C3)
 
-**Status: CANDIDATE. Not shown to define ℤ in ℚ.** The rows are quadratic and the count is
-exact. Nothing else is claimed. Protocol A: A2 done for the construction only; A1 and A3 not done.
+**Status: CANDIDATE. Not shown to define ℤ in ℚ.** The rows are quadratic, the count is exact,
+and the identities below are checked with SymPy. Protocol A: A2 done for the construction and
+the reductions below; A1 (independent audit) and A3 (theorem inventory) not done.
 
-- System: [`system133.json`](system133.json): 133 variables (input `x1` included), 113 rows.
-- Builder: [`../../../scripts/z-in-q/build_hybrid.py`](../../../scripts/z-in-q/build_hybrid.py),
-  run on Version 23's `research/version23/construction/inputs/quadrics.json`.
+- System: [`system133p.json`](system133p.json): 133 variables (input `x1` included), 113 rows.
+- Builder: [`build_hybrid.py`](../../../scripts/z-in-q/build_hybrid.py), run on Version 23's
+  `research/version23/construction/inputs/quadrics.json`. It asserts `K = 9C²` with `C = 193^10`.
+- An earlier attempt (`system133.json`, merged argument `Ψ = W(1+ScW)`) was **withdrawn**. It
+  normalized `S` the opposite way from the scalar pole, so it did not reproduce the scalar test.
+
+## What one pole tests
+
+Version 23, §`v23:projective` and Lemma `v23:pole-rule`: for a triple `(R', d', s')` the seven
+pole coordinates satisfy rows that test the single number
+
+```
+b* = d'R' / s'²
+```
+
+- **Soundness:** if the rows hold, `b*` has no prime of negative odd valuation.
+- **Completeness:** rational witnesses exist if (C1) `0 < b* < 1`, (C2) the reduced denominator
+  of `b*` is a square, (C3) `b* ∈ 7·ℚ₂^{×2}`, and (C4) `v₂(b*) ≥ 4`. The proof uses Lemma
+  `v22:native-pole` and Theorem `v23:two-points` (points on `y² = x³ − n²x`, after
+  Bhargava–Burungale, Lemma 2.2).
+
+Version 23 runs two poles:
+
+| Pole | Triple | Tested number |
+| --- | --- | --- |
+| ordinary | `(c, 7/9, S_o)` | `b_ord = 7c / (9 S_o²)` |
+| scalar | `(R, 7/(9C²), ScS)` with `R = K·x86/(9C²)` | `b_sc = 7 x86 / (9C² ScS²)` |
+
+(Derivation of the gadget, checked in SymPy: `X = 1 − PZ` gives `X+Z−P = (1−P)(1+Z)` and
+`P+X−Z = (1+P)(1−Z)`. The ratio and `UV` rows then say that `(1 − b*)(1 − P²)(1 − Z²)` is a
+square, with `P, Z` in the class `7/(9w)·□`.)
 
 ## The change
 
-Version 23 uses one gadget twice. Write `Pole(w, Ψ)` for the nine variables
-`N, S, P, Z, X, U, V, p, q` with rows
+H133p keeps `S_o` and `ScS` and runs **one** pole on
 
 ```
-N = Ψa² − 2Ψb²            N·S = N + 2·(1/w)·Ψa
-9w·P = 7p²,  9w·Z = 7q²,  X = 1 − P·Z,  9U·V = 9S² − 7w,  ratio row in P, Z, X, U, V
+b_h = μ · b_ord · b_sc,   μ = 7/16,
+w_h = 49·c·x86 / (16K),   S_h = S_o · ScS.
 ```
 
-(the ordinary pole has exactly these rows with `w = c`). Version 23 runs `Pole(c, W)` and
-`Pole(K·x86, ScW)`, where `x86` is the explicit scalar of the input and `K` a 47-digit constant.
+The new registers are `w_h` and `S_h`. The scalar pole's seven coordinates are removed:
+`138 − 7 + 2 = 133`. The constant `μ` must lie in `7·□`: the product of two numbers in `7·□`
+lies in `□`, which would break (C3). `7/16 = 7·(1/4)²` works.
 
-H133 runs **one** pole, `Pole(c·x86, Ψ)` with `Ψ = W·(1 + ScW)` in ℚ(√2). The new registers are
-`cw = c·x86`, `iw = 1/(c·x86) = x156·rinv/K_r`, and `Ψa, Ψb`. The scalar pole, `ScNorm` and `ScS`
-are removed: 138 − 9 + 4 = 133.
+## Item 4, completeness: reduced to one condition
 
-The weight is `c·x86`, not `c`, because a pole only tests primes where its weight has odd
-valuation. With weight `c` alone it would never see the primes of `x86`.
+Assume Version 23's witnesses make both `b_ord` and `b_sc` satisfy (C1)–(C4). Then:
 
-## What must be proved (open)
+- (C1) holds: Version 23 prepares each pole input in `(0, 7/9)`, so `0 < b_h < (7/16)(49/81) < 1`.
+- (C3) holds: `b_h ∈ 7·□ · 7·□ · 7·□ = 7·□` in `ℚ₂`.
+- (C4) holds: `v₂(b_h) ≥ −4 + 4 + 4 = 4`.
+- **(C2) does not follow.** Each factor has a square denominator, but the product can still have
+  a negative **odd** valuation at a prime `ℓ`. That happens when one factor has valuation `−2k`
+  and the other an odd valuation `m` with `0 < m < 2k`.
 
-1. **Soundness at scalar primes.** Where the old scalar pole acted, the merged pole must give the
-   same conclusion about `ScW`. This needs `W` and `c` to behave like units there, so that the
-   scalar factor dominates. The 128 family proves its analogue with a valuation-class argument
-   (the terms of `S` lie in distinct nonzero classes mod 4).
-2. **Soundness at ordinary primes.** Symmetrically, `1 + ScW` must not disturb the ordinary
-   conclusion. It should reduce to 1 at those primes.
-3. **Degenerate case.** If `W = 0` or `1 + ScW = 0`, then `Ψ = 0` and the rows
-   `N = 0, N·S = 2·iw·Ψa` hold for any `S`. Check that other rows exclude this, as Version 23 must
-   exclude `N(W) = 0`.
-4. **Completeness — the main risk.** For each integer input, the witnesses must make the merged
-   pole soluble, which ties the square class of `c·x86` to the argument. Brox's negative result
-   *Combining pole certificates* (v16) says that sharing pole data "requires matching input
-   square classes". It must be checked whether the witness construction can align the classes of
-   `c` and `x86`, or whether that result rules H133 out.
-5. **Constants.** The old scalar pole carried a constant `K` in its weight, and constants change
-   square classes. `c·x86` may need a constant factor (for example `K·c·x86/9`).
+**Open condition (C2′):** the witness construction can be arranged so that no prime has one
+factor with negative even valuation and the other with a smaller positive odd valuation. The odd
+valuations of `b_sc` come from the input's scalar `x86`, which is fixed once the input is given.
+Those of `b_ord` come from the weight `c`, which is a witness. So (C2′) asks whether the
+construction can keep the two prime supports apart. That looks plausible, since the CRT and
+prime selection choose `c` after the input, but I have not checked it against the construction.
 
-If item 4 fails, H133 fails. Items 1–3 are the analogue of the 128 family's valuation proof.
+So the risk I first flagged under item 4 does not apply. Brox's *Combining pole certificates* (v16)
+concerns two poles **sharing** a parameter `e`. H133p has one pole and shares nothing.
 
-## How to attack it
+## Items 1–3, soundness: the masking problem
 
-Read Version 23's proof of the scalar pole (manuscript `quartic_v23.tex`, the scalar section on
-pp. 12–41 per `DEPENDENCIES.md`) next to the 128 README's sections "Arbitrary rational solutions"
-and "Integer witnesses". Then answer item 4 first, because it can kill the idea fastest.
+The merged rule gives only: `b_ord · b_sc` has no negative odd valuation. Version 23's argument
+needs each factor separately. From the product one recovers the separate statements at a prime
+`ℓ` only if, where one factor has negative odd valuation, the other has **even** valuation and
+does not cancel it.
+
+- **Parity.** Away from `2, 3, 7, 193`, `v(b_ord) ≡ v(c)` and `v(b_sc) ≡ v(x86)` (mod 2). Masking
+  needs a prime where `v(c)` and `v(x86)` are both odd. An adversary picking witnesses for a
+  non-integer input could try to choose `c` that way.
+- **Needed lemma (S′):** the other rows of the system forbid, at every prime, `v(c)` and `v(x86)`
+  being simultaneously odd, or at least in a way that cancels. The 128 family solves its
+  analogue by forcing the parity of `v₁₉₃(F)` and by its valuation classes mod 4. Note that
+  `tower.common_weight` ties the square class of `c` to `outer_linear_inv`.
+- Brox v16, §2, shows that products of scaled contact functions can be squares on an unbounded
+  family. That is the same masking phenomenon, a warning that (S′) may need real work.
+- **Degenerate case (item 3)** is now moot: `S_h = S_o·ScS`, and both factors are already
+  constrained by Version 23's rows.
+
+## Next
+
+1. **(S′) first.** Find what Version 23's other rows force on `v_ℓ(c)` (the tower and contact
+   rows) and compare it with the primes where `v_ℓ(x86)` is odd. If some prime can have both odd,
+   look for an explicit masking witness: that would refute H133p.
+2. **(C2′)** against the "integer witnesses" construction (prime selection and CRT).

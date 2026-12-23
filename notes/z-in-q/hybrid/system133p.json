@@ -46,6 +46,8 @@
 "Hb",
 "Lta",
 "Ltb",
+"ScNorm",
+"ScS",
 "ScWa",
 "ScWb",
 "VG0a",
@@ -132,10 +134,8 @@
 "inner_scaled_root",
 "linear_correction",
 "outer_linear_inv",
-"cw",
-"iw",
-"Psia",
-"Psib"
+"w_h",
+"S_h"
 ],
 "residuals": [
 {
@@ -1746,7 +1746,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-58
+60
 ],
 "coefficient": "1"
 }
@@ -1779,30 +1779,30 @@
 "parameterPower": 0,
 "monomial": [
 2,
-58
+60
 ],
 "coefficient": "2424832"
 },
 {
 "parameterPower": 0,
 "monomial": [
-56,
-57
+58,
+59
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-58
+60
 ],
 "coefficient": "-2408448"
 },
 {
 "parameterPower": 0,
 "monomial": [
-58,
-58
+60,
+60
 ],
 "coefficient": "-1048576"
 }
@@ -1815,30 +1815,30 @@
 "parameterPower": 0,
 "monomial": [
 2,
-56
+58
 ],
 "coefficient": "-1728"
 },
 {
 "parameterPower": 0,
 "monomial": [
-56
+58
 ],
 "coefficient": "1771"
 },
 {
 "parameterPower": 0,
 "monomial": [
-56,
-58
+58,
+60
 ],
 "coefficient": "-1024"
 },
 {
 "parameterPower": 0,
 "monomial": [
-57,
-62
+59,
+64
 ],
 "coefficient": "1"
 }
@@ -1858,7 +1858,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-61
+63
 ],
 "coefficient": "1"
 }
@@ -1891,30 +1891,30 @@
 "parameterPower": 0,
 "monomial": [
 12,
-61
+63
 ],
 "coefficient": "2424832"
 },
 {
 "parameterPower": 0,
 "monomial": [
-59,
-60
+61,
+62
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-61
+63
 ],
 "coefficient": "-2408448"
 },
 {
 "parameterPower": 0,
 "monomial": [
-61,
-61
+63,
+63
 ],
 "coefficient": "-1048576"
 }
@@ -1927,37 +1927,37 @@
 "parameterPower": 0,
 "monomial": [
 12,
-59
+61
 ],
 "coefficient": "-1728"
 },
 {
 "parameterPower": 0,
 "monomial": [
-59
+61
 ],
 "coefficient": "1771"
 },
 {
 "parameterPower": 0,
 "monomial": [
-59,
-61
+61,
+63
 ],
 "coefficient": "-1024"
 },
 {
 "parameterPower": 0,
 "monomial": [
-60
+62
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-60,
-62
+62,
+64
 ],
 "coefficient": "1"
 }
@@ -1969,23 +1969,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-132,
-132
+17,
+17
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-133,
-133
+18,
+18
 ],
 "coefficient": "2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-83
+85
 ],
 "coefficient": "1"
 }
@@ -1997,23 +1997,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-131,
-132
+17,
+20
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-83
+85
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-83,
-91
+85,
+93
 ],
 "coefficient": "1"
 }
@@ -2025,16 +2025,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-84,
-130
+86,
+132
 ],
 "coefficient": "9"
 },
 {
 "parameterPower": 0,
 "monomial": [
-89,
-89
+91,
+91
 ],
 "coefficient": "-7"
 }
@@ -2046,16 +2046,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-88,
-130
+90,
+132
 ],
 "coefficient": "9"
 },
 {
 "parameterPower": 0,
 "monomial": [
-90,
-90
+92,
+92
 ],
 "coefficient": "-7"
 }
@@ -2072,15 +2072,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-84,
-88
+86,
+90
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-87
+89
 ],
 "coefficient": "1"
 }
@@ -2092,23 +2092,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-130
+132
 ],
 "coefficient": "7"
 },
 {
 "parameterPower": 0,
 "monomial": [
-85,
-86
+87,
+88
 ],
 "coefficient": "9"
 },
 {
 "parameterPower": 0,
 "monomial": [
-91,
-91
+133,
+133
 ],
 "coefficient": "-9"
 }
@@ -2120,48 +2120,48 @@
 {
 "parameterPower": 0,
 "monomial": [
-84,
-85
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-84,
-86
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-85,
-87
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-85,
-88
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
 86,
 87
 ],
-"coefficient": "-1"
+"coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
 86,
 88
+],
+"coefficient": "1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+87,
+89
+],
+"coefficient": "1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+87,
+90
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+88,
+89
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+88,
+90
 ],
 "coefficient": "-1"
 }
@@ -2174,7 +2174,7 @@
 "parameterPower": 0,
 "monomial": [
 14,
-96
+98
 ],
 "coefficient": "1"
 },
@@ -2192,22 +2192,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-75
+77
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-77
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-71,
+73,
 79
 ],
 "coefficient": "-1"
@@ -2215,7 +2207,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-71,
+73,
 81
 ],
 "coefficient": "-1"
@@ -2223,15 +2215,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-72,
-78
+73,
+83
 ],
-"coefficient": "-2"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
+74,
 80
 ],
 "coefficient": "-2"
@@ -2239,8 +2231,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-72,
+74,
 82
+],
+"coefficient": "-2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+74,
+84
 ],
 "coefficient": "-2"
 }
@@ -2253,22 +2253,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-76
+78
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-78
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-71,
+73,
 80
 ],
 "coefficient": "-1"
@@ -2276,7 +2268,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-71,
+73,
 82
 ],
 "coefficient": "-1"
@@ -2284,15 +2276,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-72,
-77
+73,
+84
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
+74,
 79
 ],
 "coefficient": "-1"
@@ -2300,8 +2292,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-72,
+74,
 81
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+74,
+83
 ],
 "coefficient": "-1"
 }
@@ -2314,23 +2314,23 @@
 "parameterPower": 0,
 "monomial": [
 19,
-75
+77
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-73,
-77
+75,
+79
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-74,
-78
+76,
+80
 ],
 "coefficient": "-2"
 }
@@ -2343,23 +2343,23 @@
 "parameterPower": 0,
 "monomial": [
 19,
-76
+78
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-73,
-78
+75,
+80
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-74,
-77
+76,
+79
 ],
 "coefficient": "-1"
 }
@@ -2372,22 +2372,6 @@
 "parameterPower": 0,
 "monomial": [
 19,
-71
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
-72
-],
-"coefficient": "-12"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
 73
 ],
 "coefficient": "11"
@@ -2403,48 +2387,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
-79
+19,
+75
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
+19,
+76
+],
+"coefficient": "-12"
+},
+{
+"parameterPower": 0,
+"monomial": [
+79,
+81
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-77,
-81
+79,
+83
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
-80
+80,
+82
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
-82
+80,
+84
 ],
 "coefficient": "2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-81,
-81
+83,
+83
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-82,
-82
+84,
+84
 ],
 "coefficient": "2"
 }
@@ -2457,22 +2457,6 @@
 "parameterPower": 0,
 "monomial": [
 19,
-71
-],
-"coefficient": "-6"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
-72
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
 73
 ],
 "coefficient": "-6"
@@ -2488,40 +2472,56 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
-80
+19,
+75
+],
+"coefficient": "-6"
+},
+{
+"parameterPower": 0,
+"monomial": [
+19,
+76
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
+79,
+82
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-77,
-82
+79,
+84
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
-79
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-78,
+80,
 81
 ],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+80,
+83
+],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-81,
-82
+83,
+84
 ],
 "coefficient": "2"
 }
@@ -2540,64 +2540,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-71,
-73
+73,
+75
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-74
+73,
+76
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
-73
+74,
+75
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
-74
+74,
+76
 ],
 "coefficient": "22"
 },
 {
 "parameterPower": 0,
 "monomial": [
-75,
-79
+77,
+81
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-75,
-81
+77,
+83
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-76,
-80
+78,
+82
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-76,
-82
+78,
+84
 ],
 "coefficient": "2"
 }
@@ -2609,64 +2609,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-71,
-73
+73,
+75
 ],
 "coefficient": "-6"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-74
+73,
+76
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
-73
+74,
+75
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
-74
+74,
+76
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-75,
-80
+77,
+82
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-75,
-82
+77,
+84
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-76,
-79
+78,
+81
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-76,
-81
+78,
+83
 ],
 "coefficient": "1"
 }
@@ -2679,22 +2679,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-101
+103
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-97,
-103
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-97,
+99,
 105
 ],
 "coefficient": "-1"
@@ -2702,7 +2694,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
+99,
 107
 ],
 "coefficient": "-1"
@@ -2710,15 +2702,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-98,
-104
+99,
+109
 ],
-"coefficient": "-2"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
+100,
 106
 ],
 "coefficient": "-2"
@@ -2726,8 +2718,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-98,
+100,
 108
+],
+"coefficient": "-2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+100,
+110
 ],
 "coefficient": "-2"
 }
@@ -2740,22 +2740,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-102
+104
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-97,
-104
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-97,
+99,
 106
 ],
 "coefficient": "-1"
@@ -2763,7 +2755,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
+99,
 108
 ],
 "coefficient": "-1"
@@ -2771,15 +2763,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-98,
-103
+99,
+110
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
+100,
 105
 ],
 "coefficient": "-1"
@@ -2787,8 +2779,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-98,
+100,
 107
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+100,
+109
 ],
 "coefficient": "-1"
 }
@@ -2801,23 +2801,23 @@
 "parameterPower": 0,
 "monomial": [
 19,
-101
+103
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-99,
-103
+101,
+105
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-100,
-104
+102,
+106
 ],
 "coefficient": "-2"
 }
@@ -2830,23 +2830,23 @@
 "parameterPower": 0,
 "monomial": [
 19,
-102
+104
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-99,
-104
+101,
+106
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-100,
-103
+102,
+105
 ],
 "coefficient": "-1"
 }
@@ -2859,22 +2859,6 @@
 "parameterPower": 0,
 "monomial": [
 19,
-97
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
-98
-],
-"coefficient": "-12"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
 99
 ],
 "coefficient": "11"
@@ -2890,48 +2874,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-103,
-105
+19,
+101
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
+19,
+102
+],
+"coefficient": "-12"
+},
+{
+"parameterPower": 0,
+"monomial": [
+105,
+107
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-103,
-107
+105,
+109
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-104,
-106
+106,
+108
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-104,
-108
+106,
+110
 ],
 "coefficient": "2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-107,
-107
+109,
+109
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-108,
-108
+110,
+110
 ],
 "coefficient": "2"
 }
@@ -2944,22 +2944,6 @@
 "parameterPower": 0,
 "monomial": [
 19,
-97
-],
-"coefficient": "-6"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
-98
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-19,
 99
 ],
 "coefficient": "-6"
@@ -2975,40 +2959,56 @@
 {
 "parameterPower": 0,
 "monomial": [
-103,
-106
+19,
+101
+],
+"coefficient": "-6"
+},
+{
+"parameterPower": 0,
+"monomial": [
+19,
+102
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
+105,
+108
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-103,
-108
+105,
+110
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-104,
-105
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-104,
+106,
 107
 ],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+106,
+109
+],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-107,
-108
+109,
+110
 ],
 "coefficient": "2"
 }
@@ -3027,64 +3027,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
-99
+99,
+101
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-97,
-100
+99,
+102
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
-99
+100,
+101
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
-100
+100,
+102
 ],
 "coefficient": "22"
 },
 {
 "parameterPower": 0,
 "monomial": [
-101,
-105
+103,
+107
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-101,
-107
+103,
+109
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-102,
-106
+104,
+108
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-102,
-108
+104,
+110
 ],
 "coefficient": "2"
 }
@@ -3096,64 +3096,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
-99
+99,
+101
 ],
 "coefficient": "-6"
 },
 {
 "parameterPower": 0,
 "monomial": [
-97,
-100
+99,
+102
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
-99
+100,
+101
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
-100
+100,
+102
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-101,
-106
+103,
+108
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-101,
-108
+103,
+110
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-102,
-105
+104,
+107
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-102,
-107
+104,
+109
 ],
 "coefficient": "1"
 }
@@ -3166,22 +3166,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-113
+115
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-115
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-109,
+111,
 117
 ],
 "coefficient": "-1"
@@ -3189,7 +3181,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-109,
+111,
 119
 ],
 "coefficient": "-1"
@@ -3197,15 +3189,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-110,
-116
+111,
+121
 ],
-"coefficient": "-2"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
+112,
 118
 ],
 "coefficient": "-2"
@@ -3213,8 +3205,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-110,
+112,
 120
+],
+"coefficient": "-2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+112,
+122
 ],
 "coefficient": "-2"
 }
@@ -3227,22 +3227,14 @@
 "parameterPower": 0,
 "monomial": [
 19,
-114
+116
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-116
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-109,
+111,
 118
 ],
 "coefficient": "-1"
@@ -3250,7 +3242,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-109,
+111,
 120
 ],
 "coefficient": "-1"
@@ -3258,15 +3250,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-110,
-115
+111,
+122
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
+112,
 117
 ],
 "coefficient": "-1"
@@ -3274,8 +3266,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-110,
+112,
 119
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+112,
+121
 ],
 "coefficient": "-1"
 }
@@ -3287,23 +3287,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-111,
-115
+113,
+117
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-112,
-116
+114,
+118
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-113
+115
 ],
 "coefficient": "1"
 }
@@ -3315,23 +3315,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-111,
+113,
+118
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+114,
+117
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
 116
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-112,
-115
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-114
 ],
 "coefficient": "1"
 }
@@ -3344,7 +3344,7 @@
 "parameterPower": 0,
 "monomial": [
 19,
-111
+113
 ],
 "coefficient": "11"
 },
@@ -3352,6 +3352,20 @@
 "parameterPower": 0,
 "monomial": [
 19,
+114
+],
+"coefficient": "-12"
+},
+{
+"parameterPower": 0,
+"monomial": [
+111
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
 112
 ],
 "coefficient": "-12"
@@ -3359,62 +3373,48 @@
 {
 "parameterPower": 0,
 "monomial": [
-109
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-110
-],
-"coefficient": "-12"
-},
-{
-"parameterPower": 0,
-"monomial": [
-115,
-117
+117,
+119
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-115,
-119
+117,
+121
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-116,
-118
+118,
+120
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-116,
-120
+118,
+122
 ],
 "coefficient": "2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-119,
-119
+121,
+121
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-120,
-120
+122,
+122
 ],
 "coefficient": "2"
 }
@@ -3427,7 +3427,7 @@
 "parameterPower": 0,
 "monomial": [
 19,
-111
+113
 ],
 "coefficient": "-6"
 },
@@ -3435,6 +3435,20 @@
 "parameterPower": 0,
 "monomial": [
 19,
+114
+],
+"coefficient": "11"
+},
+{
+"parameterPower": 0,
+"monomial": [
+111
+],
+"coefficient": "-6"
+},
+{
+"parameterPower": 0,
+"monomial": [
 112
 ],
 "coefficient": "11"
@@ -3442,54 +3456,40 @@
 {
 "parameterPower": 0,
 "monomial": [
-109
-],
-"coefficient": "-6"
-},
-{
-"parameterPower": 0,
-"monomial": [
-110
-],
-"coefficient": "11"
-},
-{
-"parameterPower": 0,
-"monomial": [
-115,
-118
+117,
+120
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-115,
-120
+117,
+122
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-116,
-117
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-116,
+118,
 119
 ],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+118,
+121
+],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-119,
-120
+121,
+122
 ],
 "coefficient": "2"
 }
@@ -3508,64 +3508,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-109,
-111
+111,
+113
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-112
+111,
+114
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
-111
+112,
+113
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
-112
+112,
+114
 ],
 "coefficient": "22"
 },
 {
 "parameterPower": 0,
 "monomial": [
-113,
-117
+115,
+119
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-113,
-119
+115,
+121
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-114,
-118
+116,
+120
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-114,
-120
+116,
+122
 ],
 "coefficient": "2"
 }
@@ -3577,64 +3577,64 @@
 {
 "parameterPower": 0,
 "monomial": [
-109,
-111
+111,
+113
 ],
 "coefficient": "-6"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-112
+111,
+114
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
-111
+112,
+113
 ],
 "coefficient": "11"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
-112
+112,
+114
 ],
 "coefficient": "-12"
 },
 {
 "parameterPower": 0,
 "monomial": [
-113,
-118
+115,
+120
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-113,
-120
+115,
+122
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-114,
-117
+116,
+119
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-114,
-119
+116,
+121
 ],
 "coefficient": "1"
 }
@@ -3646,22 +3646,14 @@
 {
 "parameterPower": 0,
 "monomial": [
-92
+94
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-103,
-103
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-103,
+105,
 105
 ],
 "coefficient": "-1"
@@ -3669,7 +3661,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-103,
+105,
 107
 ],
 "coefficient": "-1"
@@ -3677,15 +3669,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-104,
-104
+105,
+109
 ],
-"coefficient": "-2"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-104,
+106,
 106
 ],
 "coefficient": "-2"
@@ -3693,8 +3685,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-104,
+106,
 108
+],
+"coefficient": "-2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+106,
+110
 ],
 "coefficient": "-2"
 }
@@ -3706,30 +3706,22 @@
 {
 "parameterPower": 0,
 "monomial": [
-93
+95
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-103,
-104
+105,
+106
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-103,
-106
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-103,
+105,
 108
 ],
 "coefficient": "-1"
@@ -3737,16 +3729,24 @@
 {
 "parameterPower": 0,
 "monomial": [
-104,
-105
+105,
+110
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-104,
+106,
 107
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+106,
+109
 ],
 "coefficient": "-1"
 }
@@ -3758,22 +3758,14 @@
 {
 "parameterPower": 0,
 "monomial": [
-94
+96
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-115,
-115
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-115,
+117,
 117
 ],
 "coefficient": "-1"
@@ -3781,7 +3773,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-115,
+117,
 119
 ],
 "coefficient": "-1"
@@ -3789,15 +3781,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-116,
-116
+117,
+121
 ],
-"coefficient": "-2"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-116,
+118,
 118
 ],
 "coefficient": "-2"
@@ -3805,8 +3797,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-116,
+118,
 120
+],
+"coefficient": "-2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+118,
+122
 ],
 "coefficient": "-2"
 }
@@ -3818,30 +3818,22 @@
 {
 "parameterPower": 0,
 "monomial": [
-95
+97
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-115,
-116
+117,
+118
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-115,
-118
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-115,
+117,
 120
 ],
 "coefficient": "-1"
@@ -3849,16 +3841,24 @@
 {
 "parameterPower": 0,
 "monomial": [
-116,
-117
+117,
+122
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-116,
+118,
 119
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+118,
+121
 ],
 "coefficient": "-1"
 }
@@ -3900,16 +3900,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-54,
-94
+56,
+96
 ],
 "coefficient": "51291729496568717319066559098519149753383762976219075040085057"
 },
 {
 "parameterPower": 0,
 "monomial": [
-55,
-95
+57,
+97
 ],
 "coefficient": "102583458993137434638133118197038299506767525952438150080170114"
 }
@@ -3943,16 +3943,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-54,
-95
+56,
+97
 ],
 "coefficient": "51291729496568717319066559098519149753383762976219075040085057"
 },
 {
 "parameterPower": 0,
 "monomial": [
-55,
-94
+57,
+96
 ],
 "coefficient": "51291729496568717319066559098519149753383762976219075040085057"
 }
@@ -3964,24 +3964,24 @@
 {
 "parameterPower": 0,
 "monomial": [
-52,
-92
+54,
+94
 ],
 "coefficient": "37249"
 },
 {
 "parameterPower": 0,
 "monomial": [
-53,
-93
+55,
+95
 ],
 "coefficient": "74498"
 },
 {
 "parameterPower": 0,
 "monomial": [
-94,
-96
+96,
+98
 ],
 "coefficient": "-266355081216"
 }
@@ -3993,24 +3993,24 @@
 {
 "parameterPower": 0,
 "monomial": [
-52,
-93
+54,
+95
 ],
 "coefficient": "37249"
 },
 {
 "parameterPower": 0,
 "monomial": [
-53,
-92
+55,
+94
 ],
 "coefficient": "37249"
 },
 {
 "parameterPower": 0,
 "monomial": [
-95,
-96
+97,
+98
 ],
 "coefficient": "-266355081216"
 }
@@ -4023,7 +4023,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-81
+83
 ],
 "coefficient": "-1"
 },
@@ -4031,7 +4031,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-82
+84
 ],
 "coefficient": "2"
 },
@@ -4039,7 +4039,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-79
+81
 ],
 "coefficient": "1"
 },
@@ -4047,7 +4047,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-80
+82
 ],
 "coefficient": "-2"
 },
@@ -4067,7 +4067,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-82
+84
 ],
 "coefficient": "1"
 },
@@ -4075,7 +4075,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-81
+83
 ],
 "coefficient": "-1"
 },
@@ -4083,7 +4083,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-80
+82
 ],
 "coefficient": "1"
 },
@@ -4091,7 +4091,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-79
+81
 ],
 "coefficient": "-1"
 },
@@ -4111,7 +4111,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-107
+109
 ],
 "coefficient": "-1"
 },
@@ -4119,7 +4119,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-108
+110
 ],
 "coefficient": "2"
 },
@@ -4127,7 +4127,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-105
+107
 ],
 "coefficient": "1"
 },
@@ -4135,7 +4135,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-106
+108
 ],
 "coefficient": "-2"
 },
@@ -4155,7 +4155,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-108
+110
 ],
 "coefficient": "1"
 },
@@ -4163,7 +4163,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-107
+109
 ],
 "coefficient": "-1"
 },
@@ -4171,7 +4171,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-106
+108
 ],
 "coefficient": "1"
 },
@@ -4179,7 +4179,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-105
+107
 ],
 "coefficient": "-1"
 },
@@ -4199,7 +4199,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-119
+121
 ],
 "coefficient": "-1"
 },
@@ -4207,7 +4207,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-120
+122
 ],
 "coefficient": "2"
 },
@@ -4215,7 +4215,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-117
+119
 ],
 "coefficient": "1"
 },
@@ -4223,7 +4223,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-118
+120
 ],
 "coefficient": "-2"
 },
@@ -4243,7 +4243,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-120
+122
 ],
 "coefficient": "1"
 },
@@ -4251,7 +4251,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-119
+121
 ],
 "coefficient": "-1"
 },
@@ -4259,7 +4259,7 @@
 "parameterPower": 0,
 "monomial": [
 15,
-118
+120
 ],
 "coefficient": "1"
 },
@@ -4267,7 +4267,7 @@
 "parameterPower": 0,
 "monomial": [
 16,
-117
+119
 ],
 "coefficient": "-1"
 },
@@ -4287,7 +4287,7 @@
 "parameterPower": 0,
 "monomial": [
 1,
-79
+81
 ],
 "coefficient": "906526294260864827720302"
 },
@@ -4302,7 +4302,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-96
+98
 ],
 "coefficient": "-796852224"
 },
@@ -4310,37 +4310,37 @@
 "parameterPower": 0,
 "monomial": [
 9,
-79
+81
 ],
 "coefficient": "-906526294260864827720302"
 },
 {
 "parameterPower": 0,
 "monomial": [
-67
+69
 ],
 "coefficient": "147456"
 },
 {
 "parameterPower": 0,
 "monomial": [
-67,
-96
+69,
+98
 ],
 "coefficient": "-199213056"
 },
 {
 "parameterPower": 0,
 "monomial": [
-79
+81
 ],
 "coefficient": "-453263147130432414007607"
 },
 {
 "parameterPower": 0,
 "monomial": [
-79,
-96
+81,
+98
 ],
 "coefficient": "199213056"
 }
@@ -4353,7 +4353,7 @@
 "parameterPower": 0,
 "monomial": [
 1,
-80
+82
 ],
 "coefficient": "906526294260864827720302"
 },
@@ -4368,7 +4368,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-96
+98
 ],
 "coefficient": "-796852224"
 },
@@ -4376,37 +4376,37 @@
 "parameterPower": 0,
 "monomial": [
 9,
-80
+82
 ],
 "coefficient": "-906526294260864827720302"
 },
 {
 "parameterPower": 0,
 "monomial": [
-68
+70
 ],
 "coefficient": "147456"
 },
 {
 "parameterPower": 0,
 "monomial": [
-68,
-96
+70,
+98
 ],
 "coefficient": "-199213056"
 },
 {
 "parameterPower": 0,
 "monomial": [
-80
+82
 ],
 "coefficient": "-453263147130432414007607"
 },
 {
 "parameterPower": 0,
 "monomial": [
-80,
-96
+82,
+98
 ],
 "coefficient": "199213056"
 }
@@ -4419,7 +4419,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-105
+107
 ],
 "coefficient": "-2"
 },
@@ -4427,7 +4427,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-117
+119
 ],
 "coefficient": "-2"
 },
@@ -4435,7 +4435,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-106
+108
 ],
 "coefficient": "-4"
 },
@@ -4443,7 +4443,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-118
+120
 ],
 "coefficient": "-4"
 },
@@ -4451,7 +4451,7 @@
 "parameterPower": 0,
 "monomial": [
 42,
-105
+107
 ],
 "coefficient": "1"
 },
@@ -4459,23 +4459,23 @@
 "parameterPower": 0,
 "monomial": [
 43,
-106
+108
 ],
 "coefficient": "2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-105,
-117
+107,
+119
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-106,
-118
+108,
+120
 ],
 "coefficient": "-2"
 }
@@ -4488,7 +4488,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-106
+108
 ],
 "coefficient": "-2"
 },
@@ -4496,7 +4496,7 @@
 "parameterPower": 0,
 "monomial": [
 5,
-118
+120
 ],
 "coefficient": "-2"
 },
@@ -4504,7 +4504,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-105
+107
 ],
 "coefficient": "-2"
 },
@@ -4512,7 +4512,7 @@
 "parameterPower": 0,
 "monomial": [
 6,
-117
+119
 ],
 "coefficient": "-2"
 },
@@ -4520,7 +4520,7 @@
 "parameterPower": 0,
 "monomial": [
 42,
-106
+108
 ],
 "coefficient": "1"
 },
@@ -4528,23 +4528,23 @@
 "parameterPower": 0,
 "monomial": [
 43,
-105
+107
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-105,
-118
+107,
+120
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-106,
-117
+108,
+119
 ],
 "coefficient": "-1"
 }
@@ -4572,16 +4572,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-65,
-79
+67,
+81
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-66,
-80
+68,
+82
 ],
 "coefficient": "2"
 }
@@ -4601,16 +4601,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-65,
-80
+67,
+82
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-66,
-79
+68,
+81
 ],
 "coefficient": "1"
 }
@@ -4654,7 +4654,7 @@
 "parameterPower": 0,
 "monomial": [
 42,
-65
+67
 ],
 "coefficient": "4"
 },
@@ -4670,23 +4670,23 @@
 "parameterPower": 0,
 "monomial": [
 43,
-66
+68
 ],
 "coefficient": "8"
 },
 {
 "parameterPower": 0,
 "monomial": [
-117,
-117
+119,
+119
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-118,
-118
+120,
+120
 ],
 "coefficient": "2"
 }
@@ -4722,7 +4722,7 @@
 "parameterPower": 0,
 "monomial": [
 42,
-66
+68
 ],
 "coefficient": "4"
 },
@@ -4730,15 +4730,15 @@
 "parameterPower": 0,
 "monomial": [
 43,
-65
+67
 ],
 "coefficient": "4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-117,
-118
+119,
+120
 ],
 "coefficient": "2"
 }
@@ -4881,23 +4881,23 @@
 "parameterPower": 0,
 "monomial": [
 21,
-63
+65
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-71
+73,
+73
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-72,
-72
+74,
+74
 ],
 "coefficient": "-2"
 }
@@ -4910,15 +4910,15 @@
 "parameterPower": 0,
 "monomial": [
 21,
-64
+66
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-71,
-72
+73,
+74
 ],
 "coefficient": "-2"
 }
@@ -4939,7 +4939,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-46
+48
 ],
 "coefficient": "1"
 },
@@ -4962,32 +4962,32 @@
 {
 "parameterPower": 0,
 "monomial": [
-63,
-63
+65,
+65
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-64,
-64
+66,
+66
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-99,
-99
+101,
+101
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-100,
-100
+102,
+102
 ],
 "coefficient": "-2"
 }
@@ -5000,7 +5000,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-47
+49
 ],
 "coefficient": "1"
 },
@@ -5023,16 +5023,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-63,
-64
+65,
+66
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-99,
-100
+101,
+102
 ],
 "coefficient": "2"
 }
@@ -5199,7 +5199,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-48
+50
 ],
 "coefficient": "1"
 },
@@ -5222,16 +5222,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-111,
-111
+113,
+113
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-112,
-112
+114,
+114
 ],
 "coefficient": "-2"
 }
@@ -5252,7 +5252,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-49
+51
 ],
 "coefficient": "1"
 },
@@ -5275,8 +5275,8 @@
 {
 "parameterPower": 0,
 "monomial": [
-111,
-112
+113,
+114
 ],
 "coefficient": "2"
 }
@@ -5303,48 +5303,48 @@
 {
 "parameterPower": 0,
 "monomial": [
-73,
-73
+75,
+75
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-73,
-109
+75,
+111
 ],
 "coefficient": "-4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-74,
-74
+76,
+76
 ],
 "coefficient": "-4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-74,
-110
+76,
+112
 ],
 "coefficient": "8"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-109
+111,
+111
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-110,
-110
+112,
+112
 ],
 "coefficient": "-4"
 }
@@ -5371,32 +5371,32 @@
 {
 "parameterPower": 0,
 "monomial": [
-73,
-74
+75,
+76
 ],
 "coefficient": "4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-73,
-110
+75,
+112
 ],
 "coefficient": "-4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-74,
-109
+76,
+111
 ],
 "coefficient": "4"
 },
 {
 "parameterPower": 0,
 "monomial": [
-109,
-110
+111,
+112
 ],
 "coefficient": "-4"
 }
@@ -5424,16 +5424,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-67,
-67
+69,
+69
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-68,
-68
+70,
+70
 ],
 "coefficient": "-4"
 }
@@ -5461,8 +5461,8 @@
 {
 "parameterPower": 0,
 "monomial": [
-67,
-68
+69,
+70
 ],
 "coefficient": "-4"
 }
@@ -5499,7 +5499,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-50
+52
 ],
 "coefficient": "1"
 },
@@ -5522,16 +5522,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
-97
+99,
+99
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-98,
-98
+100,
+100
 ],
 "coefficient": "-2"
 }
@@ -5552,7 +5552,7 @@
 "parameterPower": 0,
 "monomial": [
 21,
-51
+53
 ],
 "coefficient": "1"
 },
@@ -5575,8 +5575,8 @@
 {
 "parameterPower": 0,
 "monomial": [
-97,
-98
+99,
+100
 ],
 "coefficient": "-2"
 }
@@ -5589,23 +5589,23 @@
 "parameterPower": 0,
 "monomial": [
 21,
-69
+71
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-46,
-48
+48,
+50
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-47,
-49
+49,
+51
 ],
 "coefficient": "-2"
 }
@@ -5618,23 +5618,23 @@
 "parameterPower": 0,
 "monomial": [
 21,
-70
+72
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-46,
-49
+48,
+51
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-47,
-48
+49,
+50
 ],
 "coefficient": "-1"
 }
@@ -5654,16 +5654,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-50,
-69
+52,
+71
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-51,
-70
+53,
+72
 ],
 "coefficient": "-2"
 }
@@ -5683,16 +5683,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-50,
-70
+52,
+72
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-51,
-69
+53,
+71
 ],
 "coefficient": "-1"
 }
@@ -5705,14 +5705,14 @@
 "parameterPower": 0,
 "monomial": [
 10,
-96
+98
 ],
 "coefficient": "-37249"
 },
 {
 "parameterPower": 0,
 "monomial": [
-44
+46
 ],
 "coefficient": "51682540549249"
 },
@@ -5726,32 +5726,32 @@
 {
 "parameterPower": 0,
 "monomial": [
-52,
-52
+54,
+54
 ],
 "coefficient": "-265760256458905271083246420199581086805097217493363083109249"
 },
 {
 "parameterPower": 0,
 "monomial": [
-53,
-53
+55,
+55
 ],
 "coefficient": "-531520512917810542166492840399162173610194434986726166218498"
 },
 {
 "parameterPower": 0,
 "monomial": [
-54,
-54
+56,
+56
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-55,
-55
+57,
+57
 ],
 "coefficient": "-2"
 }
@@ -5764,24 +5764,16 @@
 "parameterPower": 0,
 "monomial": [
 11,
-96
+98
 ],
 "coefficient": "-74498"
 },
 {
 "parameterPower": 0,
 "monomial": [
-45
+47
 ],
 "coefficient": "51682540549249"
-},
-{
-"parameterPower": 0,
-"monomial": [
-52,
-53
-],
-"coefficient": "-531520512917810542166492840399162173610194434986726166218498"
 },
 {
 "parameterPower": 0,
@@ -5789,7 +5781,72 @@
 54,
 55
 ],
+"coefficient": "-531520512917810542166492840399162173610194434986726166218498"
+},
+{
+"parameterPower": 0,
+"monomial": [
+56,
+57
+],
 "coefficient": "-2"
+}
+]
+},
+{
+"name": "ScNorm",
+"terms": [
+{
+"parameterPower": 0,
+"monomial": [
+44
+],
+"coefficient": "1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+46,
+46
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+47,
+47
+],
+"coefficient": "2"
+}
+]
+},
+{
+"name": "ScS",
+"terms": [
+{
+"parameterPower": 0,
+"monomial": [
+14,
+44
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+44,
+45
+],
+"coefficient": "1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+14,
+46
+],
+"coefficient": "-10284334076249935377020790474033784456754880002"
 }
 ]
 },
@@ -5799,30 +5856,30 @@
 {
 "parameterPower": 0,
 "monomial": [
-62
+64
 ],
 "coefficient": "16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-62,
-62
+64,
+64
 ],
 "coefficient": "-16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-62,
-125
+64,
+127
 ],
 "coefficient": "16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-125
+127
 ],
 "coefficient": "-25"
 }
@@ -5834,16 +5891,16 @@
 {
 "parameterPower": 0,
 "monomial": [
-125,
-126
+127,
+128
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-127,
-127
+129,
+129
 ],
 "coefficient": "-1"
 }
@@ -5860,29 +5917,29 @@
 {
 "parameterPower": 0,
 "monomial": [
-62
+64
 ],
 "coefficient": "16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-62,
-126
+64,
+128
 ],
 "coefficient": "-16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-126
+128
 ],
 "coefficient": "9"
 },
 {
 "parameterPower": 0,
 "monomial": [
-128
+130
 ],
 "coefficient": "16"
 }
@@ -5894,30 +5951,30 @@
 {
 "parameterPower": 0,
 "monomial": [
-126
+128
 ],
 "coefficient": "16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-126,
-126
+128,
+128
 ],
 "coefficient": "-16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-126,
-129
+128,
+131
 ],
 "coefficient": "16"
 },
 {
 "parameterPower": 0,
 "monomial": [
-129
+131
 ],
 "coefficient": "-25"
 }
@@ -5930,15 +5987,15 @@
 "parameterPower": 0,
 "monomial": [
 19,
-129
+131
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-128,
-128
+130,
+130
 ],
 "coefficient": "-1"
 }
@@ -5950,15 +6007,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-121,
-121
+123,
+123
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-122
+124
 ],
 "coefficient": "1"
 }
@@ -5975,46 +6032,46 @@
 {
 "parameterPower": 0,
 "monomial": [
-121
+123
 ],
 "coefficient": "-13237056"
 },
 {
 "parameterPower": 0,
 "monomial": [
-121,
-121
+123,
+123
 ],
 "coefficient": "7077888"
 },
 {
 "parameterPower": 0,
 "monomial": [
-121,
-122
+123,
+124
 ],
 "coefficient": "2424832"
 },
 {
 "parameterPower": 0,
 "monomial": [
-122
+124
 ],
 "coefficient": "-2408448"
 },
 {
 "parameterPower": 0,
 "monomial": [
-122,
-122
+124,
+124
 ],
 "coefficient": "-1048576"
 },
 {
 "parameterPower": 0,
 "monomial": [
-123,
-124
+125,
+126
 ],
 "coefficient": "1"
 }
@@ -6026,38 +6083,38 @@
 {
 "parameterPower": 0,
 "monomial": [
-121,
-124
+123,
+126
 ],
 "coefficient": "-1728"
 },
 {
 "parameterPower": 0,
 "monomial": [
-122,
-124
+124,
+126
 ],
 "coefficient": "-1024"
 },
 {
 "parameterPower": 0,
 "monomial": [
-123
+125
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-123,
-126
+125,
+128
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-124
+126
 ],
 "coefficient": "1771"
 }
@@ -6088,15 +6145,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
-77
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-77,
+79,
 79
 ],
 "coefficient": "1"
@@ -6104,7 +6153,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
+79,
 81
 ],
 "coefficient": "1"
@@ -6112,15 +6161,15 @@
 {
 "parameterPower": 0,
 "monomial": [
-78,
-78
+79,
+83
 ],
-"coefficient": "2"
+"coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
+80,
 80
 ],
 "coefficient": "2"
@@ -6128,7 +6177,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-78,
+80,
 82
 ],
 "coefficient": "2"
@@ -6136,14 +6185,22 @@
 {
 "parameterPower": 0,
 "monomial": [
-92
+80,
+84
+],
+"coefficient": "2"
+},
+{
+"parameterPower": 0,
+"monomial": [
+94
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-94
+96
 ],
 "coefficient": "1"
 }
@@ -6167,39 +6224,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
-77
+79,
+79
 ],
 "coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-77,
-78
+79,
+80
 ],
 "coefficient": "-2"
 },
 {
 "parameterPower": 0,
 "monomial": [
-77,
-79
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-77,
-80
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-77,
+79,
 81
 ],
 "coefficient": "1"
@@ -6207,7 +6248,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-77,
+79,
 82
 ],
 "coefficient": "-1"
@@ -6215,23 +6256,23 @@
 {
 "parameterPower": 0,
 "monomial": [
-78,
-78
+79,
+83
 ],
-"coefficient": "2"
+"coefficient": "1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
-79
+79,
+84
 ],
 "coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-78,
+80,
 80
 ],
 "coefficient": "2"
@@ -6239,7 +6280,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-78,
+80,
 81
 ],
 "coefficient": "-1"
@@ -6247,7 +6288,7 @@
 {
 "parameterPower": 0,
 "monomial": [
-78,
+80,
 82
 ],
 "coefficient": "2"
@@ -6255,16 +6296,18 @@
 {
 "parameterPower": 0,
 "monomial": [
-92
+80,
+83
 ],
-"coefficient": "1"
+"coefficient": "-1"
 },
 {
 "parameterPower": 0,
 "monomial": [
-93
+80,
+84
 ],
-"coefficient": "-1"
+"coefficient": "2"
 },
 {
 "parameterPower": 0,
@@ -6283,7 +6326,21 @@
 {
 "parameterPower": 0,
 "monomial": [
-121
+96
+],
+"coefficient": "1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+97
+],
+"coefficient": "-1"
+},
+{
+"parameterPower": 0,
+"monomial": [
+123
 ],
 "coefficient": "-2"
 }
@@ -6295,9 +6352,9 @@
 {
 "parameterPower": 0,
 "monomial": [
-130
+132
 ],
-"coefficient": "1"
+"coefficient": "740472053489995347145496914130432480886351360144"
 },
 {
 "parameterPower": 0,
@@ -6305,67 +6362,12 @@
 14,
 19
 ],
-"coefficient": "-1"
+"coefficient": "-49"
 }
 ]
 },
 {
-"name": "hybrid.inverse_weight",
-"terms": [
-{
-"parameterPower": 0,
-"monomial": [
-131
-],
-"coefficient": "5142167038124967688510395237016892228377440001"
-},
-{
-"parameterPower": 0,
-"monomial": [
-20,
-96
-],
-"coefficient": "-1"
-}
-]
-},
-{
-"name": "hybrid.Psi.a",
-"terms": [
-{
-"parameterPower": 0,
-"monomial": [
-132
-],
-"coefficient": "1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-17
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-17,
-44
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-18,
-45
-],
-"coefficient": "-2"
-}
-]
-},
-{
-"name": "hybrid.Psi.b",
+"name": "hybrid.S",
 "terms": [
 {
 "parameterPower": 0,
@@ -6377,23 +6379,8 @@
 {
 "parameterPower": 0,
 "monomial": [
-18
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-17,
-45
-],
-"coefficient": "-1"
-},
-{
-"parameterPower": 0,
-"monomial": [
-18,
-44
+45,
+93
 ],
 "coefficient": "-1"
 }

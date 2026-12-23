@@ -139,7 +139,7 @@ its pole test is merged. The 128 proof gets that step only for large ineffective
 independent scalar inputs) is a different setting but a warning. I have not built the hybrid, so
 I give no variable count.
 *Before working on it:* ask Brox whether this hybrid has been tried.
-*Built 2026-12-23:* candidate `hybrid/system133.json` (133 variables, unproved); see `hybrid/README.md`.
+*Built 2026-12-23:* candidate `hybrid/system133p.json` (133 variables, one pole on `(7/16)·b_ord·b_sc`, unproved); see `hybrid/README.md`.
 
 ## What Lean can and cannot do here
 
