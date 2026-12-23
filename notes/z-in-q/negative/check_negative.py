@@ -2,10 +2,10 @@
 
 Usage: python3 -I check_negative.py PATH/TO/research/version23/construction/inputs/quadrics.json
 
-1. Confirms that every row term used in the hand proofs of Theorem A exists in Version 23's
+1. Confirms that the row terms used in the hand proofs of Theorem 1 (30 of the 37 listed) exist in Version 23's
    table with the stated monomial (coefficients only need to be nonzero).
 2. Reruns the z3 feasibility model for removing each of x155, x156, x157 (expects: unsat).
-3. Confirms the example of Theorem B: for X = 1, the prime 131 (= 3 mod 8) divides Y - 1
+3. Confirms the arithmetic of the example in the remark after Corollary 5: for X = 1, the prime 131 (= 3 mod 8) divides Y - 1
    exactly once, where Y = 2401 + 105 * 2^20 * X^2.
 Treats the input file as data only.
 """

@@ -5,7 +5,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
 \newcommand{\Q}{\mathbb Q}\newcommand{\Tr}{\operatorname{Tr}}
 \title{Two obstructions to shortening the 138-variable quartic}
 \date{23 December 2026}
@@ -17,8 +17,8 @@ $\mathbb Z\subset\mathbb Q$ project (116 quadratic rows, 138 variables).
 First, none of the three unit registers $c$, $1/c$, $1/c^2$ can be removed
 by a diagonal rescaling of the coordinates by integer powers of $c$.
 Second, merging the ordinary and scalar native poles into one pole of weight $c$,
-with the scalar data folded in by $c$-weights and $c$ forced to odd valuation at
-the scalar primes, gives a system with no rational zero over infinitely many integers,
+with the scalar data folded in by $c$-weights and $c$ forced to negative odd valuation
+at the scalar primes, gives a system with no rational zero over infinitely many integers,
 provided the design forces Version~23's anchor condition at $193$ (hypothesis (D0)).
 Both statements concern the stated transformations only; neither is a lower bound
 for Diophantine definitions of $\mathbb Z$ in $\mathbb Q$.
@@ -35,8 +35,8 @@ Rows are referred to by their stored names; the terms used below are verified by
 \section{The unit registers}
 
 \paragraph{The model.}
-Fix one register $u\in\{x_{155},x_{156},x_{157}\}$ to delete. Delete with it the row
-\texttt{unit.c\_inverse\_square} if $u=x_{157}$, and \texttt{unit.c\_inverse} otherwise; the
+Fix one register $\mathsf u\in\{x_{155},x_{156},x_{157}\}$ to delete. Delete with it the row
+\texttt{unit.c\_inverse\_square} if $\mathsf u=x_{157}$, and \texttt{unit.c\_inverse} otherwise; the
 proofs below use neither unit row. Give the deleted and the two kept registers their $c$-weights
 $\omega(x_{155})=1$, $\omega(x_{156})=-1$, $\omega(x_{157})=-2$.
 A \emph{rescaling} assigns an integer $e(v)$ to every other coordinate $v$, with
@@ -55,9 +55,9 @@ $\{0,\pm1,\pm2,-4\}$ for $d=2,1,0$. For $1/c$ and $1/c^2$ kept, $w\in\{0\}$,
 $\{0,-1,-2\}$, or $\{0,-1,-2,-3,-4\}$.
 
 Admissibility is \emph{necessary} for a term-wise rescaling of this kind to produce
-quadratic rows. It is also sufficient for an equivalent system only when $u=x_{157}$:
+quadratic rows. We can show that it is also sufficient for an equivalent system only when $\mathsf u=x_{157}$:
 then the row $x_{155}x_{156}=1$ survives, $c\ne0$, and the projection to $x_1$ is
-unchanged. When $u=x_{155}$ nothing forces $x_{156}\ne0$, and when $u=x_{156}$ the
+unchanged. When $\mathsf u=x_{155}$ nothing forces $x_{156}\ne0$, and when $\mathsf u=x_{156}$ the
 relation between $x_{155}$ and $x_{157}$ is cubic, so an admissible rescaling would not by
 itself give an equivalent system. Since the theorem asserts that no admissible
 rescaling exists, this only makes it stronger.
@@ -125,7 +125,7 @@ by computer and also fails; that is not claimed here.
 \section{A single aligned pole}
 
 \paragraph{The native pole.} For a rational triple $(R',d',s')$ with $R'd'\ne0$ the
-seven rows
+five rows (Q22--Q26 for the ordinary pole) in the seven coordinates $(A,U,V,L,B,a,b)$
 \[
  R'A=d'a^2,\quad R'B=d'b^2,\quad L=1-AB,\quad UV=s'^2-d'R',\quad (L+A-B)U=(L-A+B)V
 \]
@@ -149,31 +149,33 @@ particular
  W_1=1+cU^4-c^3V^4+c^2F^2+c^4G^4,\qquad G=B_H=\overline{1/x(H-P)} ,
 \]
 with $U=cH_*$, $V=cE_z$, $F=B_z$. Consider any quadratic system $\mathcal D$ with input
-$X$ that contains Version~23's rows for these quantities and, in addition:
+$X$ that contains Version~23's rows Q1--Q5 and Q27 (the scalar), Q6--Q11 (reference),
+Q28--Q59 (charts and quotients) and Q60--Q97 (field product), and, in addition:
 \begin{itemize}
+\item[(D0)] the rows of $\mathcal D$ force $v(f)>0$ at a place above $193$. By
+ Version~23 Lemma \emph{v23:shift} this makes the reference rows Q6--Q11 equivalent to
+ $w_H=1/x(H-P)^2$, so that $G=B_H=\overline{1/x(H-P)}$ on every zero. Version~23 obtains
+ this from its scalar pole at $193$; in $\mathcal D$ it must come from the merged pole,
+ and that argument is not given here.
 \item[(D1)] the scalar fold
  $W_s'=1+c^2\alpha^2(p^{-2}f)^2+c\alpha(p^{-40}Z)^2+c^3\alpha^3T^2$, with $p=193$ and
  $\alpha$ a power of $193$;
 \item[(D2)] one native pole with $(R',d',s')=(c,7/9,s)$, and rows which, when
  $\Psi=W_0W_1W_2W_s'\ne0$, give $s=1+c\Tr(1/\Psi)$ (as Version~23's rows Q20--Q21 do
  for its ordinary product);
-\item[(D3)] rows forcing $v_\ell(c)$ odd at every prime $\ell$ dividing the scalar
+\item[(D3)] rows forcing $v_\ell(c)$ negative and odd at every prime $\ell$ dividing the scalar
  radical $M(X)$ of Version~23 \S\,\emph{Primes and the two quotients}, outside a fixed
  finite set. An example is the alignment rows of note N-Z2:
  $w\,d_0^2=(R/9C^2)\,G(t_0)$ and $R\,(t_0+21/32)=9C^2f_0^2$, where $R$ is Version~23's
  scalar, stored as the coordinate \emph{named} $x_{86}$ (coordinate number 14), $C=193^{10}$,
  and $G(T)=\prod_{b}(32T-b)$ is Version~23's contact polynomial.
-\item[(D0)] the rows of $\mathcal D$ force $v(f)>0$ at a place above $193$. By
- Version~23 Lemma \emph{v23:shift} this makes the chart rows Q6--Q11 equivalent to
- $w_H=1/x(H-P)^2$, so that $G=B_H=\overline{1/x(H-P)}$ on every zero. Version~23 obtains
- this from its scalar pole at $193$; in $\mathcal D$ it must come from the merged pole,
- and that argument is not given here.
 \end{itemize}
 Here $E$ is the curve $y^2=x^3-Dx$ over $K$ of Version~23, with $D=11-6\sqrt2$ of norm
 $49$; its discriminant $64D^3$ involves only $2$ and $7$.
 Let $F_0$ be the finite set of primes consisting of $2,3,7$, the primes at
 which $P$ reduces to $O$ in some embedding, the primes of $\mathcal S$ and $D_*$, and
-the primes excluded in (D3).
+the primes excluded in (D3). Since $x(P)=57/8-7\sqrt2/2$ (Version~23), the second clause
+contributes only the prime $2$.
 
 \begin{lemma}\label{lem:even}
 Let $\ell\nmid14$ and let $\sigma$ embed $K$ in a finite unramified extension of $\Q_\ell$.
@@ -184,21 +186,21 @@ $\sigma D$ is a unit. If $v(x)>0$ then $v(x^2-D)=0$ and $2v(y)=v(x)$. If $v(x)<0
 $2v(y)=3v(x)$. Either way $v(x)$ is even.
 \end{proof}
 
-\paragraph{Hypothesis (E).} At $\ell\notin F_0$ each of $f,Z,T,F,G$ and the entries of
+\paragraph{Hypothesis (E).} At $\ell\notin F_0$ each of $f,Z,T$, the entries $F=B_z$ and $G=B_H$ of $W_1$, and the entries of
 $W_0,W_2$ playing the roles of $F,G$ is zero or has even valuation in each embedding.
 By Lemma~\ref{lem:even}, (E) holds for $f=1/x(H)$ and, given (D0), for
 $G=\overline{1/x(H-P)}$. It also holds for the chart entries, which satisfy
-$Fs^2+DF^2=G\tau^2+DG^2=1$ (Version~23, rows Q6--Q11), so are reciprocals of abscissas,
+$Fs^2+DF^2=G\tau^2+DG^2=1$ (Version~23, rows Q28--Q51), so are reciprocals of abscissas,
 and for $Z=x(H)/p_z$ and $T=k_*p_z/p_m$ with $p_z,p_m$ abscissas and $v(k_*)$ even.
 These last identifications are Version~23's definitions; see the inventory.
 
 \begin{proposition}\label{prop:B}
 Assume (D0) and (E). Let $\ell\notin F_0$ be a prime inert in $K$. Then no rational solution of
-the rows of $\mathcal D$ has $v_\ell(c)$ odd.
+the rows of $\mathcal D$ has $v_\ell(c)$ negative and odd.
 \end{proposition}
 
 \begin{proof}
-Let $\delta=-v_\ell(c)$, odd, and use the two embeddings $\sigma,\bar\sigma$ of $K$ into
+Let $\delta=-v_\ell(c)$, a positive odd integer, and use the two embeddings $\sigma,\bar\sigma$ of $K$ into
 the unramified quadratic extension of $\Q_\ell$, with $v(\ell)=1$.
 
 \emph{Step 1: each factor has valuation at most $0$.} In $W=1+cU^4-c^3V^4+c^2F^2+c^4G^4$
@@ -211,7 +213,7 @@ $v(f),v(Z),v(T)$ even its nonconstant terms lie in the classes $2,\ -\delta,\ -3
 so $\Psi\ne0$.
 
 \emph{Step 2: one good slot.} By Lemma~\ref{lem:pole} with $v(d'R')=-\delta$ odd,
-$2v(s)<-\delta$. As $v(s)<0$, $v(c\Tr(1/\Psi))=v(s)$, so
+$2v(s)<-\delta<0$. As $v(s)<0$, $v(c\Tr(1/\Psi))=v(s)$, so
 $v(\Tr(1/\Psi))<\delta/2$ and some embedding, say $\sigma$, has $v(\sigma\Psi)>-\delta/2$.
 By Step~1 every factor then has $\sigma$-valuation in $(-\delta/2,0]$.
 
@@ -236,7 +238,7 @@ zero over $X$. In particular $\mathcal D$ does not define $\mathbb Z$ in $\mathb
 \begin{proof}
 For integer $X$ Version~23 sets $Y=2401+105\cdot2^{20}X^2$, and a prime
 $\ell\notin\mathcal S\cup D_*$ with $v_\ell(Y-1)$ odd divides $M(X)$. By (D3)
-every rational zero over such an $X$ has $v_\ell(c)$ odd.
+every rational zero over such an $X$ has $v_\ell(c)$ negative and odd.
 A prime $\ell\nmid 2\cdot3\cdot5\cdot7$ divides some value of
 $105\cdot2^{20}X^2+2400$ exactly when $-70$ is a square modulo $\ell$, and then, the
 root being simple, some residue class of $X$ modulo $\ell^2$ has
@@ -247,9 +249,23 @@ $F_0$; Proposition~\ref{prop:B} excludes a zero over every $X$ in that residue c
 \end{proof}
 
 \begin{remark}
-For example $X=1$ gives $Y-1=110102880=131\cdot840480$ with $131\equiv3\pmod8$ inert in
-$K$ and $131\nmid840480$. Whether $131\in F_0$ depends on the reduction of $P$,
-which we have not computed; the example is only an illustration.
+For example $X=1$ gives $Y-1=110102880=2^5\cdot3\cdot5\cdot17\cdot103\cdot131$, with
+$131\equiv3\pmod8$ inert in $K$ and dividing $Y-1$ exactly once. As $131\notin F_0$ when
+(D3) excludes only $\mathcal S\cup D_*$ (as the alignment rows do), the design has no
+rational zero over $X=1$, under (D0) and (E).
+\end{remark}
+
+\begin{remark}[on (D0)]
+The merged pole does not supply (D0) by the class argument. At $193$ the factors
+$W_0,W_2,W_s'$ obey it unconditionally, but $W_1$ does not: before (D0), the entry
+$G=B_H$ is not known to be a reciprocal abscissa, and when $v(\sigma G)=\delta$ the terms
+$1$ and $c^4G^4$ can cancel, so that $W_1$ absorbs the condition $v(\sigma\Psi)>-\delta/2$.
+Enforcing (D0) otherwise needs a certificate of positive valuation at $193$, which in this
+system is a native pole. So a single aligned pole design either enforces (D0) by such an
+extra mechanism, and then Corollary~\ref{cor:B} applies, or it does not, and then
+Version~23's soundness argument at $193$, which needs (D0) through Lemma
+\emph{v23:shift}, does not apply. The second alternative is a failure of an argument,
+not a proof that the design fails.
 \end{remark}
 
 \begin{remark}
@@ -260,7 +276,7 @@ cancels the saving from removing one pole.
 \end{remark}
 
 \section{Verification and inventory}
-\texttt{check\_negative.py} confirms the 37 row terms used in the proof of
+\texttt{check\_negative.py} confirms 37 row terms, including the 30 used in the proof of
 Theorem~\ref{thm:A}, reruns the three admissibility models with z3 (all infeasible),
 and checks the arithmetic of the example.
 
@@ -269,12 +285,12 @@ and checks the arithmetic of the example.
 Input & Use & Source and status\\\hline
 Version~23 rows & Theorem~\ref{thm:A}, design $\mathcal D$ & repository data, commit \texttt{2bbbec36}\\
 Pole rule (soundness) & Lemma~\ref{lem:pole} & proved here\\
-Even valuation of abscissas on $E$ & (E) for $f,G$ & Lemma~\ref{lem:even}, proved here\\
+Even valuation of abscissas on $E$ & (E) for $f,G$, chart entries, $Z$, $T$ & Lemma~\ref{lem:even}, proved here\\
 Lemma \emph{v23:shift} & (D0) $\Rightarrow$ $G=B_H$; $x(H)=1/f$ & Version~23 manuscript (unrefereed)\\
 Rows Q20--Q21 & model for (D2) & Version~23 manuscript (unrefereed)\\
 Alignment rows & example for (D3) & note N-Z2 (unpublished, unaudited)\\
 Hensel's lemma & Corollary~\ref{cor:B} & standard (published)\\
-Reduction to $O$ iff non-integral $x$ & Steps 3--4 & Silverman, \emph{AEC}, VII.2 (published)\\
+Reduction to $O$ iff non-integral $x$ & Steps 3--5 & Silverman, \emph{AEC}, VII.2 (published)\\
 Chart rows, $Z$, $T$, $k_*$ & (E) for the remaining entries & Version~23 definitions (unrefereed)\\
 Definitions of $W_j$, $B_H$, $M$, $Y$ & design $\mathcal D$ & Version~23 manuscript (unrefereed)\\
 Chebotarev density theorem & Corollary~\ref{cor:B} & standard (published)\\
