@@ -5,7 +5,7 @@ Prepared 2026-12-23 for possible submission to the `negative_results/` folder of
 and the remaining Protocol A steps below.
 
 - Paper: [`negative_v23_registers_and_poles.tex`](negative_v23_registers_and_poles.tex)
-  (not compiled here: this container has no TeX installation).
+  (compiled PDF: [`negative_v23_registers_and_poles.pdf`](negative_v23_registers_and_poles.pdf), 5 pages, pdfTeX via Ubuntu texlive).
 - Checker: [`check_negative.py`](check_negative.py). Run it with Version 23's
   `research/version23/construction/inputs/quadrics.json` (Glazer repository, commit `2bbbec36`).
 
