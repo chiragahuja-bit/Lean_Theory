@@ -114,6 +114,15 @@ $x_{155}\texttt{tFa}$ gives $1+2a-g/2\in\{0,1,-2\}$, i.e.\ $g\in\{4a,4a+2,4a+6\}
 This is disjoint from $\{4a-2,4a-4\}$. Contradiction.
 \end{proof}
 
+\begin{remark}[Lean]
+The integer core of Theorem~\ref{thm:A} is checked in Lean~4 (v4.36.0, core only) in
+\texttt{lean/UnitRegisters.lean}. For each deleted register it takes the admissibility
+conditions of every term of the cited rows (68, 68 and 38 terms, generated from the data
+file) and derives \texttt{False} by \texttt{omega}. The three theorems use only the axioms
+\texttt{propext} and \texttt{Quot.sound}. The generator and the model of \S2 are not
+formalized.
+\end{remark}
+
 \begin{remark}
 Theorem~\ref{thm:A} is the Version~23 analogue of the two-unit shared-square
 obstruction (v88) of the improvements repository. It allows arbitrary integer shifts

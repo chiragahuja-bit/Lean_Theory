@@ -13,7 +13,7 @@ and the remaining Protocol A steps below.
 
 | Result | Statement | Status |
 | --- | --- | --- |
-| Theorem 1 | None of `c, 1/c, 1/c²` (`x155, x156, x157`) can be deleted by a diagonal rescaling by integer powers of `c`, with arbitrary integer row shifts. | Hand proofs from 4, 4 and 5 rows; z3 confirms all three. |
+| Theorem 1 | None of `c, 1/c, 1/c²` (`x155, x156, x157`) can be deleted by a diagonal rescaling by integer powers of `c`, with arbitrary integer row shifts. | Hand proofs from 4, 4 and 5 rows; z3 confirms all three; **checked in Lean** (`lean/UnitRegisters.lean`, core Lean 4.36.0, axioms `propext` and `Quot.sound` only). |
 | Lemma 2 | Soundness half of Version 23's pole rule. | Proved in the paper (elementary). |
 | Lemma 3 | Nonzero abscissas on `y² = x³ − Dx` have even valuation at `ℓ ∤ 14`. | Proved in the paper. |
 | Proposition 4 | In a design with one native pole of weight `c` on `Ψ = W₀W₁W₂W_s'`, and `c` forced negative and odd at scalar primes, no rational zero has negative odd `v_ℓ(c)` at an inert `ℓ ∉ F₀`. | Proof given; assumes (D0) (the design forces `v(f) > 0` above 193) and (E), which now follows from (D0) and Version 23's definitions. |
