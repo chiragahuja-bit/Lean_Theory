@@ -68,12 +68,27 @@ Pairs `(a, b)` stand for one element `a + b√2` of ℚ(√2). For example `nd1`
    (`shift.py`), but the conflict moves to `Wfinal`, which ties the chain to the pole's norm
    coordinates `x150, x151`. Still infeasible.
 
+5. **Duplicate registers** (`fingerprint2.py`). A solver chooses an acyclic assignment of rows
+   to the registers they define, including `.a/.b` row pairs that define an element of ℚ(√2)
+   by division. That gives 90 registers, 48 free witnesses (input, `c, 1/c, 1/c²` and 44
+   choices) and 26 genuine constraint rows. All variables were then evaluated at random points
+   modulo `2^61 − 1`. **No two variables are proportional**, even allowing a factor `k·c^j` with
+   `|j| ≤ 4`. *Caveat:* this compares variables as functions of the free witnesses, not on the
+   solution set cut out by the 26 constraints. Coincidences that hold only on solutions are
+   not tested.
+
 Tests 3–4 agree with Brox's published obstruction "Physical detector weights and Laurent
 scaling" (v67), now checked on the current V23 system itself.
 
 Brox's `negative_results/` also excludes several structural ideas, so do not retry them without
 reading those first: merging the two pole square tests, sharing first-conic values across pole
 certificates, products of contact functions, and fixed rational parity combinations.
+
+**Untested idea: pinning a witness.** There are `138 − 1 − 116 = 21` more variables than
+equations beyond the input. If the existence proof could always choose some witness equal to a
+fixed constant, that witness could be deleted. But the proof chooses witnesses by approximation
+inside open sets, and a fixed constant may break that. This needs a reading of the
+"integer witnesses" part of the proof.
 
 ## Conjectures
 
