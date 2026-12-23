@@ -92,6 +92,39 @@ effectivity problem, not a register problem.
 *Evidence:* Brox's `computation/one_conic_quartic128_20261212/README.md`. *Status:* this is a
 reading of their text, not checked.
 
+## Comparison with the 128-variable family (added 2026-12-23)
+
+`census.py` run on Brox's `computation/one_conic_quartic128_20261212/system.json` (same file
+format). Most blocks are **identical** in both systems: input square, test square, shared
+reference, the three n/t/z detector blocks, E0–E2, H0–H2, H, Lt, gS, exsq0, VG0–VG2, mm, zquot,
+pT, pZ, and the unit triple `c, 1/c, 1/c²`.
+
+| Only in the 138 (specified) | Variables | Only in the 128 (ineffective) | Variables |
+| --- | ---: | --- | ---: |
+| scalar pole gadget `scalarPole_{P,Z,X,U,V,p,q}` | 7 | `F, J, A, Hsel, Y2` | 5 |
+| `ScW` (2), `ScNorm`, `ScS` | 4 | `Psi` (2), `Sshort` (2), `Tscaled` (2) | 6 |
+| explicit input scalar `x76, x86, rinv` | 3 | `raw, rawinv, cs, ls` | 4 |
+| tower | 5 | | |
+| third contact list (`slope2` + 3) | 4 | | |
+| `Zerror` pair | 2 | | |
+
+The main structural difference: **the 138 runs two native pole gadgets (ordinary and scalar);
+the 128 runs one**, folding the scalar data into it through
+`S = 1 + c²f² + cℓ²V² + c³ℓ²T²` and the single pole `7c/[9(1+cΘ)²]`. The price is that the
+128's anchor `N` must be "sufficiently large", with no computable bound. The 138's separate
+explicit scalar and second pole are what make `N = 10` usable.
+
+**Z-C3 (hybrid; the most promising lead found so far).** Keep the 138's effective input scalar
+(`x76, x86, rinv`) but replace its second pole gadget, and the blocks serving only it, by the
+128's single combined pole. The result would be a *specified* quartic with fewer than 138
+variables.
+*What decides it:* whether the 138's explicit height argument for the scalar still works when
+its pole test is merged. The 128 proof gets that step only for large ineffective `N`.
+*Known risks:* Brox's v135 obstruction (fixed rational-function pole mergers fail for
+independent scalar inputs) is a different setting but a warning. I have not built the hybrid, so
+I give no variable count.
+*Before working on it:* ask Brox whether this hybrid has been tried.
+
 ## What Lean can and cannot do here
 
 - **Can do:** a compression certificate. If a new system `P'` is obtained from V23, Lean can
