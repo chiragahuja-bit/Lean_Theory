@@ -65,6 +65,54 @@ variables.
 aligned product (`Psi` 2, `Sshort` 2, `Tscaled` 2, `cs`, `ls`, `raw`, `rawinv`). Putting `R` into
 the conics may reuse `rinv = K/x86` as the analogue of `J = 1/F`. Plausible range: **133–136**.
 
+## Alignment lemma (obligation 1): proposed rows and proof, 2026-12-23
+
+Version 23's contact conics (§`v23:tower`) are `λ_j·d_j² = G(t_j)` with weights
+`λ = (w, w−1, W−1)` and `G(T) = ∏_{b∈𝓑}(32T − b)`, `𝓑 = (−77, 23, 21, −75, 51, 77)`. Its scalar
+is `R = K·x86/(9C²) = x86` (since `K = 9C²`).
+
+**Proposed rows (+2 variables, `μ₀` and `f`).**
+- *Conic:* in list 0 (rows Q14–Q16) replace the weight `w` by the register `μ₀ = w·rinv`, where
+  `rinv = K/x86` (row `Rinv`). The list-0 rows then give `w·d₀² = (x86/K)·G(t₀)`.
+- *Guard:* `x86·t₀ = K·f²`.
+
+**Lemma.** Let `ℓ ∉ Γ = {2,3,5,7,11,13,17,19,23,37,41,2399}` with `v_ℓ(x86)` odd. Then
+`v_ℓ(c)` is negative and odd.
+
+*Proof.* The guard gives `v(t₀) = 2v(f) − v(x86)`, which is odd; in particular `t₀ ≠ 0`. If
+`v(t₀) > 0`, then `G(t₀) ≡ ∏(−b) (mod ℓ)`. That is a unit, since the primes dividing the
+numerators in `𝓑` are 3, 5, 7, 11, 17 and 23, all in `Γ`. If `v(t₀) < 0`, then
+`v(G(t₀)) = 6v(t₀)`. Either way `G(t₀) ≠ 0` and `v(G(t₀))` is even, so the conic gives
+`v(w) ≡ v(x86) ≡ 1 (mod 2)`, finite. The first-list case of Lemma `v23:weight` turns this into a
+negative odd `v(c)`. ∎
+
+*Check:* `scripts/z-in-q/check_alignment.py`, 4,000 random ℓ-adic trials over 20 primes
+including 193: no failures.
+
+**Consequences and drawbacks found.**
+1. **The anchor 193.** 193 is not in `Γ`, and `v₁₉₃(x86) = 21` for every input, so the lemma
+   forces `v₁₉₃(c)` odd and negative. But Version 23's honest witnesses make `c` a small local
+   square at 193 (§`v23:finish`, fixed places). So the anchor construction and its entry
+   calculation (§`v23:anchor`, which feeds the 0.02-bit margin) must be redone with odd `c` at
+   193, as the 129 family does ("this includes 193 even when an input has a 193-denominator").
+   Alternative: use `x86/193` in the conic and guard, so that the lemma skips 193. But then the
+   scalar test at 193 needs another source. Either way, this is now part of obligation 4.
+2. **The product merge is now ruled out.** After alignment, `c` and `x86` are odd at the same
+   primes, so `b_ord·b_sc` would have even valuation at every scalar prime (see
+   `hybrid/README.md`). The merge must instead follow the 128 family: one pole with weight `c`,
+   and the scalar data folded into `S` with terms in distinct valuation classes mod 4.
+3. **Depth, not just parity.** The 128-style fold needs `|v(c)|` at least as large as the scalar
+   depth, as in the 128 family's `v_p(c_s) = −e` with `e ≥ δ`, obtained from `c_s = c·L_s²` with
+   `v(L_s) ≤ 0`. The lemma gives only parity. This is **obligation 1b, the depth lemma**, and it
+   is next.
+4. **Completeness costs.** Honest witnesses must now satisfy the guard (`t₀` in the square class
+   of `rinv`) and the modified conic, and must make the ordinary test pass at the scalar primes
+   too. These are extra local conditions in §`v23:converse`, plausibly met by the prime selection
+   and CRT, but not checked.
+
+Updated ledger: alignment +2; dropping the scalar pole −9 (`scalarPole` 7, `ScNorm`, `ScS`);
+128-style fold about +3 to +5. That gives roughly **134–136** if obligations 1b–4 hold.
+
 ## Proof obligations
 
 1. **Alignment lemma.** With `R` in the conics, every prime of odd `v(R)` (the scalar primes
