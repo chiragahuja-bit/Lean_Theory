@@ -89,6 +89,24 @@ does not cancel it.
 - **Degenerate case (item 3)** is now moot: `S_h = S_o·ScS`, and both factors are already
   constrained by Version 23's rows.
 
+### Pre-check of (S′), 2026-12-23: a real risk, not yet a refutation
+
+- **Where the scalar pole does its work** (Version 23, §`v23:scalar`): at primes `ℓ | M`, the
+  primes outside a fixed set dividing the input's numerator, denominator and a few shifts to odd
+  order, where `μ = v_ℓ(R)` is odd. It also works at the anchor `193`, where `v₁₉₃(R) = 21`.
+  There the pole rule gives `2v_ℓ(s_s) < μ`, which leads to `ℓ | z` and `t/z ≡ 1 mod ℓ`.
+- **The tower rows alone let a witness give `c` odd valuation at any prime.** Take `v_ℓ(cover) = 1`
+  and `v_ℓ(outer_cover) = 1`, with suitable unit residues. Then `inner_inv_weight` and
+  `outer_linear_inv` have valuation 1, the square row `inner_root` has even valuation, and
+  `c = linear_correction² / outer_linear_inv` has `v_ℓ(c) = −1`. (Checked by hand on the five
+  tower rows only.)
+- **Consequence.** If the remaining rows (contact lists, ordinary chain) also allow this at some
+  `ℓ | M`, then at that prime `v(b_ord) + v(b_sc)` is even and the merged pole says nothing. The
+  scalar conclusion at `ℓ` is then lost. At the anchor `193` this would be fatal.
+- **Still to check:** whether the contact and ordinary rows confine the odd primes of `c` to the
+  "consumed" primes (as the 128 family's conic squareclasses do), and whether those can meet `M`
+  or `193`.
+
 ## Next
 
 1. **(S′) first.** Find what Version 23's other rows force on `v_ℓ(c)` (the tower and contact
