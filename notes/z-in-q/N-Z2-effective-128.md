@@ -74,20 +74,21 @@ is `R = K·x86/(9C²) = x86` (since `K = 9C²`).
 **Proposed rows (+2 variables, `μ₀` and `f`).**
 - *Conic:* in list 0 (rows Q14–Q16) replace the weight `w` by the register `μ₀ = w·rinv`, where
   `rinv = K/x86` (row `Rinv`). The list-0 rows then give `w·d₀² = (x86/K)·G(t₀)`.
-- *Guard:* `x86·t₀ = K·f²`.
+- *Guard:* `x86·(t₀ − κ) = K·f²` with `κ = −21/32`, where `G(κ) = 2¹¹·3⁶·7⁴·11`. (Corrected the
+  same day: the first version used `κ = 0`, but `G(0)` is divisible by 23, and 23 can divide `M`.)
 
-**Lemma.** Let `ℓ ∉ Γ = {2,3,5,7,11,13,17,19,23,37,41,2399}` with `v_ℓ(x86)` odd. Then
-`v_ℓ(c)` is negative and odd.
+**Lemma.** Let `ℓ` be a prime outside `𝒮 ∪ D_*` (that is, any prime that can divide `M`, including
+19 and 23) with `v_ℓ(x86)` odd. Then `v_ℓ(c)` is negative and odd.
 
-*Proof.* The guard gives `v(t₀) = 2v(f) − v(x86)`, which is odd; in particular `t₀ ≠ 0`. If
-`v(t₀) > 0`, then `G(t₀) ≡ ∏(−b) (mod ℓ)`. That is a unit, since the primes dividing the
-numerators in `𝓑` are 3, 5, 7, 11, 17 and 23, all in `Γ`. If `v(t₀) < 0`, then
-`v(G(t₀)) = 6v(t₀)`. Either way `G(t₀) ≠ 0` and `v(G(t₀))` is even, so the conic gives
+*Proof.* The guard gives `v(t₀ − κ) = 2v(f) − v(x86)`, which is odd; in particular `t₀ ≠ κ`.
+If `v(t₀ − κ) > 0`, then `G(t₀) ≡ G(κ) (mod ℓ)`, a unit since the primes of `G(κ)` are
+2, 3, 7 and 11, all in `𝒮`. If `v(t₀ − κ) < 0`, then `v(t₀) < 0` and `v(G(t₀)) = 6v(t₀)`. Either way `G(t₀) ≠ 0` and `v(G(t₀))` is even, so the conic gives
 `v(w) ≡ v(x86) ≡ 1 (mod 2)`, finite. The first-list case of Lemma `v23:weight` turns this into a
 negative odd `v(c)`. ∎
 
 *Check:* `scripts/z-in-q/check_alignment.py`, 4,000 random ℓ-adic trials over 20 primes
-including 193: no failures.
+including 19 and 23: no failures. (193 is in `D_*`, so outside the lemma; but since
+`v₁₉₃(x86) = 21` and `G(κ)` is a unit at 193, the rows still force odd `v₁₉₃(c)`.)
 
 **Consequences and drawbacks found.**
 1. **The anchor 193.** 193 is not in `Γ`, and `v₁₉₃(x86) = 21` for every input, so the lemma
@@ -101,8 +102,8 @@ including 193: no failures.
    primes, so `b_ord·b_sc` would have even valuation at every scalar prime (see
    `hybrid/README.md`). The merge must instead follow the 128 family: one pole with weight `c`,
    and the scalar data folded into `S` with terms in distinct valuation classes mod 4.
-3. **Depth, not just parity.** The 128-style fold needs `|v(c)|` at least as large as the scalar
-   depth, as in the 128 family's `v_p(c_s) = −e` with `e ≥ δ`, obtained from `c_s = c·L_s²` with
+3. **Depth, not just parity** (resolved below: not needed off the anchor). The 128-style fold
+   was thought to need `|v(c)|` at least as large as the scalar depth, as in the 128 family's `v_p(c_s) = −e` with `e ≥ δ`, obtained from `c_s = c·L_s²` with
    `v(L_s) ≤ 0`. The lemma gives only parity. This is **obligation 1b, the depth lemma**, and it
    is next.
 4. **Completeness costs.** Honest witnesses must now satisfy the guard (`t₀` in the square class
@@ -112,6 +113,45 @@ including 193: no failures.
 
 Updated ledger: alignment +2; dropping the scalar pole −9 (`scalarPole` 7, `ScNorm`, `ScS`);
 128-style fold about +3 to +5. That gives roughly **134–136** if obligations 1b–4 hold.
+
+## Depth lemma (obligation 1b), 2026-12-23: not needed off the anchor; constants at the anchor
+
+**The fold.** Replace Version 23's scalar factor
+`W_s = 1 + R⁻²(p⁻²f)² + R⁻¹(p⁻⁴⁰Z)² + R⁻³T²` (§`v23:scalar`) by one weighted by `c`, and run
+one pole on the product:
+
+```
+W_s' = 1 + c²·α²(p⁻²f)² + c·α(p⁻⁴⁰Z)² + c³·α³T²,   α = 193^(−2m) (a constant),
+Ψ = 𝒲·W_s',   s = 1 + c·Tr(1/Ψ),   pole weight c.
+```
+
+**At a scalar prime `ℓ | M`.** Here `v(c) = −δ` with `δ` odd, by alignment, and `α` is a unit.
+1. The terms of `W_s'` lie in the classes `−2δ, −δ, −3δ (mod 4)`, which are distinct and nonzero
+   for odd `δ`. So the minimum is unique and `v(W_s') ≤ 0` in each slot, reducing to 1 when it
+   is a unit. The same holds for each factor `W_j` of `𝒲`, by Version 23's
+   Proposition `v23:ordinary-div`.
+2. The pole rule gives `2v(s) < −δ`, hence a slot with `v(Ψ) > −δ/2`. Since every factor has
+   valuation at most 0, each factor exceeds `−δ/2` in that slot.
+3. So `v(f) > 3δ/4`, `v(Z) > δ/4` and `v(T) > 5δ/4`. All are positive for every `δ ≥ 1`.
+
+Version 23's argument at `ℓ | M` (§`v23:anchor`) uses only this positivity: `H, Q_z, Q_m` are
+successively deeper formal points, which gives `ℓ | z` and `t/z ≡ 1 (mod ℓ)`. So **no lower
+bound on `δ` is needed off the anchor.** This matches the 128 family, which notes that its
+scalar inequalities "give all the original scalar inequalities".
+
+**At a designated ordinary prime.** The same class argument gives `v(W_s') ≤ 0`, so `W_s'`
+cannot hide the ordinary conclusion. This is why the fold must be weighted by `c`, not `R⁻¹`.
+
+**At the anchor 193.** Version 23 needs exact depths: `v(f) > 23`, `v(Z) > 21/2 + 40` and
+`v(p_z/p_m) > 27/2`. These feed `A₀ = 26·p³⁷` and the 0.02-bit inequality. With `α = 193^(−2m)` the
+extraction gives `v(f) > 3δ/4 + 2m`, and similarly for the other terms. An even power of 193
+leaves every valuation class unchanged. So the anchor depths can be reached with **constants
+only, no new variables**, provided honest witnesses can have odd `v₁₉₃(c)`. That proviso is the
+remaining anchor obligation.
+
+**Cost of the fold.** Version 23 builds `W_s` from scaled registers (rows Q98–Q99 with
+`Z' = p⁻²⁷Z` and `T' = T/R`). The `c`-weighted fold needs the analogous registers with `c`; the
+count is to be fixed when the rows are written.
 
 ## Proof obligations
 
