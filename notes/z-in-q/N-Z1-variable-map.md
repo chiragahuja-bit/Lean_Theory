@@ -148,7 +148,13 @@ prime, and the rows let `c` and the scalar `R` both have odd valuation at a scal
 (scalar weight `c·L_s²`, odd `v(c)` forced at scalar primes) and replace its ineffective height
 step (a "positive trace theorem" with an inexplicit constant) by Version 23's effective
 split-contact estimate (§V23.6). If it works, it gives a specified quartic with at most 128
-variables. *Not yet checked:* whether that estimate fits the 128's aggregate rows.
+variables. *Pre-check (2026-12-23):* Version 23 makes the aggregate step effective by explicit computation:
+`B²_max < 17·Σ_{j=0}^{2} h(t_j) + 85` (eq. `v23:aggregate`), using **three** contact lists. Its
+final inequality `H_0²·T_0 < (9/10)²·B_0⁴` holds with only **about 0.0204 bits of margin**. That
+margin depends on the exact constants `K_o`, the 17, the tag `p⁷` and the amplifications `p⁻², p⁻⁴⁰`
+at `C = p¹⁰`. The 128 family uses two lists. So Z-C4 likely needs the third list back (about 4
+variables) and a fresh constant computation, which may lose the thin margin. A realistic target
+is therefore about 132–135 variables, not 128, and that estimate is unverified.
 
 ## What Lean can and cannot do here
 
