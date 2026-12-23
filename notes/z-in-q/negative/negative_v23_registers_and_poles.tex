@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Tr}{\operatorname{Tr}}
+\title{Two obstructions to shortening the 138-variable quartic}
+\date{23 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+We prove two negative results about the Version~23 quartic of the
+$\mathbb Z\subset\mathbb Q$ project (116 quadratic rows, 138 variables).
+First, none of the three unit registers $c$, $1/c$, $1/c^2$ can be removed
+by a diagonal rescaling of the coordinates by integer powers of $c$.
+Second, merging the ordinary and scalar native poles into one pole of weight $c$,
+with the scalar data folded in by $c$-weights and $c$ forced to odd valuation at
+the scalar primes, gives a system with no rational zero over infinitely many integers.
+Both statements concern the stated transformations only; neither is a lower bound
+for Diophantine definitions of $\mathbb Z$ in $\mathbb Q$.
+\end{abstract}
+
+\section{Setting}
+We use the 116 rows of \texttt{research/version23/construction/inputs/quadrics.json}
+in the repository \texttt{elliotglazer/diophantine-z-q} (commit \texttt{2bbbec36}),
+with its coordinate names. The coordinates $x_{155}=c$, $x_{156}$, $x_{157}$
+satisfy the rows $x_{155}x_{156}=1$ and $x_{157}=x_{156}^2$.
+Rows are referred to by their stored names; the terms used below are verified by
+\texttt{check\_negative.py}.
+
+\section{The unit registers}
+
+\paragraph{The model.}
+Fix one register $u\in\{x_{155},x_{156},x_{157}\}$ to delete, together with its
+defining row. Give the deleted and the two kept registers their $c$-weights
+$\omega(x_{155})=1$, $\omega(x_{156})=-1$, $\omega(x_{157})=-2$.
+A \emph{rescaling} assigns an integer $e(v)$ to every other coordinate $v$, with
+$e(x_1)=0$ for the input, and an integer shift $s(r)$ to every remaining row $r$.
+Substituting $v=c^{e(v)}v'$ and multiplying $r$ by $c^{s(r)}$ turns a term
+$\kappa\, m\, \mu$ of $r$, where $m$ is a monomial in the three registers and
+$\mu$ a monomial of degree $d$ in the other coordinates, into
+$\kappa\, c^{w}\mu'$ with
+\[
+ w=\omega(m)+s(r)+\textstyle\sum_{v\mid\mu}e(v).
+\]
+The rescaling is \emph{admissible} if every such $c^{w}$ is a product of the two
+kept registers of total degree at most $2-d$. For $c$ and $1/c$ kept this means
+$|w|\le 2-d$. For $c$ and $1/c^2$ kept, $w\in\{0\}$, $\{0,1,-2\}$, or
+$\{0,\pm1,\pm2,-4\}$ for $d=2,1,0$. For $1/c$ and $1/c^2$ kept, $w\in\{0\}$,
+$\{0,-1,-2\}$, or $\{0,-1,-2,-3,-4\}$. An admissible rescaling would give a quadratic
+system with one variable fewer and, since $c\ne0$, the same projection to $x_1$.
+
+\begin{theorem}\label{thm:A}
+For each of $x_{155}$, $x_{156}$, $x_{157}$ there is no admissible rescaling.
+\end{theorem}
+
+\begin{proof}
+For a quadratic term ($d=2$) admissibility forces $w=0$.
+
+\emph{Deleting $x_{157}$.} Let $s,s',u,t$ be the shifts of the rows
+\texttt{sharedT.reference.relation3.0}, \texttt{VG1.a}, \texttt{zsum.a}, \texttt{Lt.a}.
+In the first row the terms $x_{15}^2$, $x_{15}$, $x_{15}x_{19}$, $x_{15}x_{17}$ give
+$s+2e_{15}=0$, $|s+e_{15}|\le1$, $e_{19}=-s-e_{15}$ and $e_{17}=-s-e_{15}$. Hence $s$ is
+even, $|s|\le2$, and $e_{15}=e_{17}=e_{19}=-s/2$.
+In \texttt{VG1.a} the constant-in-core term $x_{157}^2$ has $w=-4+s'$ with $d=0$, so
+$s'\ge2$; the term $x_{19}^2$ gives $s'=-2e_{19}=s\le2$. Thus $s=s'=2$ and
+$e_{15}=e_{17}=e_{19}=-1$. The term $\texttt{zGa}^2$ gives $e_{\rm zGa}=-1$.
+In \texttt{zsum.a}, $x_{155}\texttt{zGa}$ gives $|1+u-1|\le1$ and $\texttt{zta}^2$ gives
+$u+2e_{\rm zta}=0$; so $u=0$ and $e_{\rm zta}=0$.
+In \texttt{Lt.a} the terms $x_{17}\texttt{tsa}$, $x_{17}\texttt{zsa}$, $\texttt{tsa}\,\texttt{zsa}$
+give $e_{\rm tsa}=e_{\rm zsa}=1-t$ and $t+2(1-t)=0$, so $t=2$ and $e_{\rm zsa}=-1$.
+Back in \texttt{zsum.a}, $\texttt{zha}\,\texttt{zsa}$ gives $e_{\rm zha}=1$, and then
+$\texttt{zha}\,\texttt{zta}$ has $w=0+1+0=1\ne0$. Contradiction.
+
+\emph{Deleting $x_{155}$} (keeping $x_{156},x_{157}$). The same four rows. Now the first
+row gives $s\in\{0,-2,-4\}$ and $e_{15}=e_{17}=e_{19}=-s/2$. In \texttt{VG1.a}, $w(x_{157}^2)
+=-4+s'\in\{0,\dots,-4\}$ gives $s'\in[0,4]$, and $x_{19}^2$ gives $s'=s$; so $s=s'=0$,
+$e_{17}=e_{19}=0$ and $e_{\rm zGa}=0$. In \texttt{zsum.a}, $x_{155}\texttt{zGa}$ (deleted register,
+$\omega=1$) gives $1+u\in\{0,-1,-2\}$ and $\texttt{zta}^2$ makes $u$ even; so $u=-2$ and
+$e_{\rm zta}=1$. \texttt{Lt.a} gives $t=0$ and $e_{\rm zsa}=0$, as before. Then
+$\texttt{zha}\,\texttt{zsa}$ gives $e_{\rm zha}=2$ and $\texttt{zha}\,\texttt{zta}$ has
+$w=-2+2+1=1\ne0$. Contradiction.
+
+\emph{Deleting $x_{156}$} (keeping $x_{155},x_{157}$). Let $a,h,g,q,t$ be the shifts of
+\texttt{inputerror.b}, \texttt{H2d.a}, \texttt{VG2.a}, \texttt{tsum.a}, \texttt{Lt.a}.
+In \texttt{inputerror.b}: $x_1\texttt{nsb}$ gives $e_{\rm nsb}=-a$;
+$\texttt{nsb}\,\texttt{rinv}$ gives $e_{\rm rinv}=0$; then $x_{18}\texttt{rinv}$ and
+$\texttt{inputerrorb}\,\texttt{rinv}$ give $e_{18}=e_{\rm ieb}=-a$.
+In \texttt{Lt.a} the three terms above give $e_{\rm tsa}=e_{\rm zsa}=-t/2$ and
+$e_{17}=-t/2$, and the analogous \texttt{b}-terms give $e_{18}=-t/2$. So $t=2a$ and
+$e_{\rm tsa}=-a$.
+In \texttt{H2d.a}: $\texttt{inputerrorb}^2$ gives $h=2a$; the terms $x_{156}\texttt{H2Pa}$
+(deleted, $\omega=-1$) and $x_{157}\texttt{H2Ma}$ give
+$-1+2a+e_{\rm H2Pa}\in\{0,1,-2\}$ and $-2+2a+e_{\rm H2Ma}\in\{0,1,-2\}$, so
+$e_{\rm H2Pa}+e_{\rm H2Ma}\in\{-1,1,2,3,4,5\}-4a$.
+In \texttt{VG2.a}: $\texttt{H2Ma}\,\texttt{H2Pa}$ gives
+$g\in\{4a+1,4a-1,4a-2,4a-3,4a-4,4a-5\}$, and $\texttt{tFa}^2$ makes $g$ even with
+$e_{\rm tFa}=-g/2$; so $g\in\{4a-2,4a-4\}$.
+In \texttt{tsum.a}: $\texttt{tha}\,\texttt{tsa}$ and $\texttt{tha}\,\texttt{tta}$ give
+$e_{\rm tta}=e_{\rm tsa}=-a$, and $\texttt{tta}^2$ gives $q=2a$. Finally
+$x_{155}\texttt{tFa}$ gives $1+2a-g/2\in\{0,1,-2\}$, i.e.\ $g\in\{4a,4a+2,4a+6\}$.
+This is disjoint from $\{4a-2,4a-4\}$. Contradiction.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:A} is the Version~23 analogue of the two-unit shared-square
+obstruction (v88) of the improvements repository. It allows arbitrary integer shifts
+of every row and arbitrary integer weights, but not affine changes of coordinates.
+One family of affine shifts ($\mathrm{VG}_i\mapsto\mathrm{VG}_i+x_{157}$) was tested
+by computer and also fails; that is not claimed here.
+\end{remark}
+
+\section{A single aligned pole}
+
+\paragraph{The native pole.} For a rational triple $(R',d',s')$ with $R'd'\ne0$ the
+seven rows
+\[
+ R'A=d'a^2,\quad R'B=d'b^2,\quad L=1-AB,\quad UV=s'^2-d'R',\quad (L+A-B)U=(L-A+B)V
+\]
+are those of Version~23 \S\,\emph{Two projective pole systems}.
+
+\begin{lemma}[pole rule, soundness]\label{lem:pole}
+If the rows hold and $v_\ell(d'R')$ is odd, then $2v_\ell(s')<v_\ell(d'R')$.
+\end{lemma}
+\begin{proof}
+$v(A)=v(d'R')-2v(R')+2v(a)$ is odd or $A=0$, so $v(1+A)=v(1-A)$; likewise for $B$.
+Since $L+A-B=(1+A)(1-B)$ and $L-A+B=(1-A)(1+B)$, the last row gives $v(U)=v(V)$
+whenever $UV\ne0$. If $2v(s')>v(d'R')$ then $v(UV)=v(d'R')$ is finite and odd,
+contradicting $v(UV)=2v(U)$. Equality is excluded by parity.
+\end{proof}
+
+\paragraph{The design.} Let $K=\Q(\sqrt2)$, and let $E/K$, $P\in E(K)$, the point
+$H\in E(K)$ with $x(H)=1/f$, and the field quantities of Version~23
+\S\S\,\emph{The field product}, \emph{The scalar comparison} be as there. In
+particular
+\[
+ W_1=1+cU^4-c^3V^4+c^2F^2+c^4G^4,\qquad G=B_H=\overline{1/x(H-P)} ,
+\]
+with $U=cH_*$, $V=cE_z$, $F=B_z$. Consider any quadratic system $\mathcal D$ with input
+$X$ that contains Version~23's rows for these quantities and, in addition:
+\begin{itemize}
+\item[(D1)] the scalar fold
+ $W_s'=1+c^2\alpha^2(p^{-2}f)^2+c\alpha(p^{-40}Z)^2+c^3\alpha^3T^2$, with $p=193$ and
+ $\alpha$ a power of $193$;
+\item[(D2)] one native pole with $(R',d',s')=(c,7/9,s)$, and rows which, when
+ $\Psi=W_0W_1W_2W_s'\ne0$, give $s=1+c\Tr(1/\Psi)$ (as Version~23's rows Q20--Q21 do
+ for its ordinary product);
+\item[(D3)] rows forcing $v_\ell(c)$ odd at every prime $\ell$ dividing the scalar
+ radical $M(X)$ of Version~23 \S\,\emph{Primes and the two quotients}, outside a fixed
+ finite set (for example the alignment rows $w\,d_0^2=(x_{86}/K)G_c(t_0)$ and
+ $x_{86}(t_0+21/32)=Kf_0^2$ of note N-Z2).
+\end{itemize}
+Let $F_0$ be the finite set of primes consisting of $2,3,7$, the primes of bad
+reduction of $E$ or of non-integral coefficients in some embedding, the primes at
+which $P$ reduces to $O$ in some embedding, the primes of $\mathcal S$ and $D_*$, and
+the primes excluded in (D3).
+
+\paragraph{Hypothesis (E).} At $\ell\notin F_0$ each of $f,Z,T,F,G$ and the entries of
+$W_0,W_2$ playing the roles of $F,G$ is zero or has even valuation in each embedding.
+For $f$ and $G$ this is the standard fact that a nonzero abscissa on an elliptic curve
+with good reduction has even valuation. For the others it is asserted in Version~23
+(\S\,\emph{Formal points and the fixed prime} and Proposition
+\emph{ordinary-div}); see the inventory below.
+
+\begin{proposition}\label{prop:B}
+Assume (E). Let $\ell\notin F_0$ be a prime inert in $K$. Then no rational solution of
+the rows of $\mathcal D$ has $v_\ell(c)$ odd.
+\end{proposition}
+
+\begin{proof}
+Let $\delta=-v_\ell(c)$, odd, and use the two embeddings $\sigma,\bar\sigma$ of $K$ into
+the unramified quadratic extension of $\Q_\ell$, with $v(\ell)=1$.
+
+\emph{Step 1: each factor has valuation at most $0$.} In $W=1+cU^4-c^3V^4+c^2F^2+c^4G^4$
+with $v(F),v(G)$ even, the nonzero terms have valuations congruent to
+$0,\ -\delta,\ -3\delta,\ 2 \pmod 4$ and $-4\delta+4v(G)\equiv4\pmod 8$. These are
+pairwise distinct, so the valuation of $W$ is the minimum, at most $0$. The same holds
+for $W_s'$: at $\ell\ne193$ the constants $\alpha$ and $p$ are units, and with
+$v(f),v(Z),v(T)$ even its nonconstant terms lie in the classes $2,\ -\delta,\ -3\delta
+\pmod 4$, distinct and nonzero for $\delta$ odd. In particular every factor is nonzero,
+so $\Psi\ne0$.
+
+\emph{Step 2: one good slot.} By Lemma~\ref{lem:pole} with $v(d'R')=-\delta$ odd,
+$2v(s)<-\delta$. As $v(s)<0$, $v(c\Tr(1/\Psi))=v(s)$, so
+$v(\Tr(1/\Psi))<\delta/2$ and some embedding, say $\sigma$, has $v(\sigma\Psi)>-\delta/2$.
+By Step~1 every factor then has $\sigma$-valuation in $(-\delta/2,0]$.
+
+\emph{Step 3: $\sigma(H)$ reduces to $O$.} The term $c^2\alpha^2p^{-4}f^2$ of $W_s'$ gives
+$-2\delta+2v(\sigma f)>-\delta/2$, so $v(\sigma f)>0$ and $\sigma(x(H))=1/\sigma(f)$ is
+non-integral. Since $\ell$ is a prime of good reduction, $\sigma(H)$ reduces to $O$.
+
+\emph{Step 4: $\bar\sigma(H)$ reduces to $\bar\sigma(P)$.} The term $c^4G^4$ of $W_1$ gives
+$-4\delta+4v(\sigma G)>-\delta/2$, so $v(\sigma G)>0$. As
+$\sigma(G)=\bar\sigma(1/x(H-P))$, the point $\bar\sigma(H-P)$ reduces to $O$.
+
+\emph{Step 5.} As $\ell$ is inert, $\bar\sigma=\varphi\circ\sigma$ for the Frobenius
+automorphism $\varphi$ of the unramified extension, and reduction commutes with
+$\varphi$. By Step~3, $\bar\sigma(H)$ reduces to $\varphi(O)=O$, so by Step~4
+$\bar\sigma(P)$ reduces to $O$. This contradicts $\ell\notin F_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:B}
+Assume (E). For infinitely many integers $X$ the system $\mathcal D$ has no rational
+zero over $X$. In particular $\mathcal D$ does not define $\mathbb Z$ in $\mathbb Q$.
+\end{corollary}
+\begin{proof}
+For integer $X$ Version~23 sets $Y=2401+105\cdot2^{20}X^2$, and a prime
+$\ell\notin\mathcal S\cup D_*$ with $v_\ell(Y-1)$ odd divides $M(X)$. By (D3)
+every rational zero over such an $X$ has $v_\ell(c)$ odd.
+A prime $\ell\nmid 2\cdot3\cdot5\cdot7$ divides some value of
+$105\cdot2^{20}X^2+2400$ exactly when $-70$ is a square modulo $\ell$, and then, the
+root being simple, some residue class of $X$ modulo $\ell^2$ has
+$v_\ell(Y-1)=1$. By the Chebotarev density theorem in $\Q(\sqrt2,\sqrt{-70})$ there
+are infinitely many primes $\ell$ inert in $K$ with $(-70/\ell)=1$. Take one outside
+$F_0$; Proposition~\ref{prop:B} excludes a zero over every $X$ in that residue class.
+\end{proof}
+
+\begin{remark}
+For example $X=1$ gives $Y-1=110102880=131\cdot840480$ with $131\equiv3\pmod8$ inert in
+$K$ and $131\nmid840480$. Whether $131\in F_0$ depends on the reduction of $P$,
+which we have not computed; the example is only an illustration.
+\end{remark}
+
+\begin{remark}
+The improvements repository's 128-variable family avoids this obstruction with an
+ordinary weight $c(1-H_o)^2$ that can be made small at the scalar places. Adding that
+mechanism costs about three or four coordinates, which we estimate (without proof)
+cancels the saving from removing one pole.
+\end{remark}
+
+\section{Verification and inventory}
+\texttt{check\_negative.py} confirms the 37 row terms used in the proof of
+Theorem~\ref{thm:A}, reruns the three admissibility models with z3 (all infeasible),
+and checks the arithmetic of the example.
+
+\begin{center}\small
+\begin{tabular}{p{4.3cm}p{5.6cm}p{4.3cm}}
+Input & Use & Source and status\\\hline
+Version~23 rows & Theorem~\ref{thm:A}, design $\mathcal D$ & repository data, commit \texttt{2bbbec36}\\
+Pole rule (soundness) & Lemma~\ref{lem:pole} & proved here\\
+Even valuation of abscissas at good primes & (E) for $f,G$ & Silverman, \emph{AEC}, Ch.~VII (published)\\
+Reduction to $O$ iff non-integral $x$ & Steps 3--4 & Silverman, \emph{AEC}, VII.2 (published)\\
+Even valuation of $Z,T$ and chart entries & (E) & Version~23 manuscript (unrefereed)\\
+Definitions of $W_j$, $B_H$, $M$, $Y$ & design $\mathcal D$ & Version~23 manuscript (unrefereed)\\
+Chebotarev density theorem & Corollary~\ref{cor:B} & standard (published)\\
+\end{tabular}
+\end{center}
+The only unpublished input on which a proof step rests is hypothesis (E) for $Z$, $T$
+and the chart entries, which is stated as a hypothesis.
+\end{document}

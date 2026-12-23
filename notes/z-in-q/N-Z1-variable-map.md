@@ -159,6 +159,12 @@ is therefore about 132–135 variables, not 128, and that estimate is unverified
 (Version 23's frame with an aligned single pole) was estimated at 133–136, but is **refuted as designed**: it has
 no zero over most integers, and the known repair brings it to about 137–140. See `N-Z2`.
 
+## Write-up of the negative results
+
+`negative/` holds a paper with two proved obstructions, a checker, and the Protocol A status:
+the unit registers cannot be rescaled away (Theorem 1), and the aligned single-pole design has no
+zero over infinitely many integers (Corollary 4). See `negative/README.md`.
+
 ## What Lean can and cannot do here
 
 - **Can do:** a compression certificate. If a new system `P'` is obtained from V23, Lean can
