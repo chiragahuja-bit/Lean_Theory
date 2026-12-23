@@ -193,6 +193,33 @@ the selector (`Hsel`): about +3 to +4 variables.
 Revised ledger: alignment +2, weight split and selector +3 to +4, `c`-weighted fold +3 to +5,
 scalar pole −9. That gives about **137–140, no gain** over 138.
 
+## The 193 condition (D0), 2026-12-23: the merged pole cannot supply it
+
+The negative-results paper (`negative/`) proves Proposition 4 under (D0): the design forces
+`v(f) > 0` at a place above 193. Version 23 gets this from its separate scalar pole at 193.
+Can the merged pole give it?
+
+- At 193 the alignment rows force `v(c) = −δ` odd: `v₁₉₃(R) = 21` and `G(κ)` is a unit at 193.
+  The pole rule then gives a slot `σ` with `v(σΨ) > −δ/2`.
+- `W₀`, `W₂` and `W_s'` obey the class argument at 193 **without** (D0). Each entry they need is
+  an abscissa or a reciprocal abscissa by rows that hold unconditionally: `fS² + Df² = 1`
+  (Q6–Q11), the chart rows `Fs² + DF² = Gτ² + DG² = 1`, `Z = x(H)/p_z` and `T = k_*p_z/p_m`.
+- `W₁ = 1 + cU⁴ − c³V⁴ + c²F² + c⁴G⁴` is the exception. Its entry `G = B_H` is known to equal
+  `conj(1/x(H − P))`, and so to have even valuation, only **after** (D0) (Lemma `v23:shift`).
+  Without (D0), `v(σG) = δ` is possible. Then the terms `1` and `c⁴G⁴` both have valuation 0 and
+  can cancel, so `v(σW₁) > 0` is possible. `W₁` then absorbs the condition `v(σΨ) > −δ/2`, and
+  nothing forces `W_s'`, hence `f`, at 193.
+- Forcing (D0) some other way means certifying a positive valuation at 193. In this system that
+  is exactly what a native pole does, at about 7–9 variables: the saving the merge was meant to
+  make.
+
+**Dichotomy.** A single aligned pole design either (a) adds a mechanism enforcing (D0), and then
+the paper's Corollary 5 shows it has no zero over infinitely many integers; or (b) does not, and
+then Version 23's soundness argument at 193 breaks, because it needs (D0) to identify `B_H`.
+Case (b) is a failure of the argument, not a proof that the design fails. So the paper keeps
+Proposition 4 conditional and records the dichotomy as a remark (to be added after the second
+audit, which is reading the paper now).
+
 ## Proof obligations
 
 1. **Alignment lemma.** With `R` in the conics, every prime of odd `v(R)` (the scalar primes
