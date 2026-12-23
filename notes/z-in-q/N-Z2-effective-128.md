@@ -7,7 +7,7 @@
 | ID | `N-Z2` |
 | Addresses | an explicit (specified) quartic defining ℤ in ℚ with fewer than 138 variables |
 | Depends on | `N-Z1`; Version 23 manuscript (`manuscripts/quartic_v23.tex`, Glazer repo `2bbbec36`); Brox's `one_conic_quartic128_20261212`, and at Brox commit `b1b71f2` `one_conic_quartic129_20261206` and `one_conic_quartic_20261206` (130) |
-| Status | design analysis; nothing built or proved |
+| Status | **Z-C4′ as designed is refuted** (no zero over most integers; see "Anchor and scalar-prime check"). The repaired version is estimated at 137–140, so no gain. |
 | Protocol A | A2 (explicit reasoning) for the readings below; A1 and A3 not done |
 | Last updated | 2026-12-23 |
 
@@ -152,6 +152,46 @@ remaining anchor obligation.
 **Cost of the fold.** Version 23 builds `W_s` from scaled registers (rows Q98–Q99 with
 `Z' = p⁻²⁷Z` and `T' = T/R`). The `c`-weighted fold needs the analogous registers with `c`; the
 count is to be fixed when the rows are written.
+
+## Anchor and scalar-prime check, 2026-12-23: Z-C4′ as designed has no zero over most integers
+
+**Soundness at 193 works.** With `α = 193^(−2m)` and `m = 11`, extraction from `v(Ψ) > −δ/2`
+gives `v(f) > 3δ/4 + 2m + 2 ≥ 24.75 > 23`, `v(Z) > δ/4 + m + 40 ≥ 51.25 > 50.5` and
+`v(T) > 5δ/4 + 3m ≥ 34.25 > 13.5`. These meet Version 23's anchor needs. With `m` odd the
+classes become `{2, 1, 3}` or `{2, 3, 1}` mod 4, still distinct and nonzero.
+
+**Completeness fails, at every scalar prime.** Version 23's ordinary factor for `j = 1` is
+`W₁ = 1 + cU⁴ − c³V⁴ + c²F² + c⁴G⁴`, with `U = cH_*`, `V = cE_z`, `F = B_z` and
+`G = B_H = conj(1/x(H − P))` (§`v23:product`).
+
+*Claim.* Let `ℓ ∉` a finite set, and suppose `v_ℓ(c) = −δ` with `δ` odd, which alignment forces at
+every scalar prime `ℓ | M` and at 193. Then the merged pole and the scalar fold have **no common
+rational solution**.
+
+*Proof.* The pole rule gives a slot with `v(Ψ) > −δ/2`. Every factor of `Ψ` has valuation at most
+0 there (by the class arguments), so `v(W₁) > −δ/2` and `v(W_s') > −δ/2` in that slot.
+- From `W_s'`: `v(f) > 0`, so `x(H)` has a pole and `H ≡ O (mod ℓ)`.
+- From `W₁`: the term `c⁴B_H⁴` has class 0 mod 4 and the others odd classes, so the minimum is
+  unique and `v(W₁) ≤ min(0, −4δ + 4v(B_H))`. Hence `v(B_H) > 3δ/8 > 0`, so `x(H − P)` has a
+  pole and `H ≡ P (mod ℓ)`.
+
+Together these give `P ≡ O (mod ℓ)`. That is false for `ℓ` outside the finitely many primes where
+the fixed point `P` reduces to `O`. ∎
+
+*Check:* `scripts/z-in-q/check_anchor_W1.py`, 5,000 random ℓ-adic trials: whenever `B_H` is a
+unit and `v(c) = −δ` is odd, `v(W₁) ≤ −4δ`. No counterexamples.
+
+So every integer input with a scalar prime `ℓ | M` outside a finite set has no zero, and most
+integers have such a prime. **Z-C4′ with Version 23's ordinary factors does not define ℤ.**
+
+**The known repair, and its cost.** The 128 family faces this exact problem. It uses an ordinary
+weight `c_o = c·(1 − H_o)²·(…)` with `(1 − H_o)` made small at scalar places, so that "the
+ordinary product reduces to one in both slots". Porting it needs separate registers for the pole
+weight (`raw` and `rawinv` in the 128) and the ordinary weight (the `c, 1/c, 1/c²` trio), plus
+the selector (`Hsel`): about +3 to +4 variables.
+
+Revised ledger: alignment +2, weight split and selector +3 to +4, `c`-weighted fold +3 to +5,
+scalar pole −9. That gives about **137–140, no gain** over 138.
 
 ## Proof obligations
 
