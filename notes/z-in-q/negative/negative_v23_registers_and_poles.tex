@@ -18,7 +18,8 @@ First, none of the three unit registers $c$, $1/c$, $1/c^2$ can be removed
 by a diagonal rescaling of the coordinates by integer powers of $c$.
 Second, merging the ordinary and scalar native poles into one pole of weight $c$,
 with the scalar data folded in by $c$-weights and $c$ forced to odd valuation at
-the scalar primes, gives a system with no rational zero over infinitely many integers.
+the scalar primes, gives a system with no rational zero over infinitely many integers,
+provided the design forces Version~23's anchor condition at $193$ (hypothesis (D0)).
 Both statements concern the stated transformations only; neither is a lower bound
 for Diophantine definitions of $\mathbb Z$ in $\mathbb Q$.
 \end{abstract}
@@ -34,14 +35,15 @@ Rows are referred to by their stored names; the terms used below are verified by
 \section{The unit registers}
 
 \paragraph{The model.}
-Fix one register $u\in\{x_{155},x_{156},x_{157}\}$ to delete, together with its
-defining row. Give the deleted and the two kept registers their $c$-weights
+Fix one register $u\in\{x_{155},x_{156},x_{157}\}$ to delete. Delete with it the row
+\texttt{unit.c\_inverse\_square} if $u=x_{157}$, and \texttt{unit.c\_inverse} otherwise; the
+proofs below use neither unit row. Give the deleted and the two kept registers their $c$-weights
 $\omega(x_{155})=1$, $\omega(x_{156})=-1$, $\omega(x_{157})=-2$.
 A \emph{rescaling} assigns an integer $e(v)$ to every other coordinate $v$, with
 $e(x_1)=0$ for the input, and an integer shift $s(r)$ to every remaining row $r$.
 Substituting $v=c^{e(v)}v'$ and multiplying $r$ by $c^{s(r)}$ turns a term
 $\kappa\, m\, \mu$ of $r$, where $m$ is a monomial in the three registers and
-$\mu$ a monomial of degree $d$ in the other coordinates, into
+$\mu$ a monomial of degree $d$ in the other coordinates (counted with multiplicity), into
 $\kappa\, c^{w}\mu'$ with
 \[
  w=\omega(m)+s(r)+\textstyle\sum_{v\mid\mu}e(v).
@@ -50,8 +52,15 @@ The rescaling is \emph{admissible} if every such $c^{w}$ is a product of the two
 kept registers of total degree at most $2-d$. For $c$ and $1/c$ kept this means
 $|w|\le 2-d$. For $c$ and $1/c^2$ kept, $w\in\{0\}$, $\{0,1,-2\}$, or
 $\{0,\pm1,\pm2,-4\}$ for $d=2,1,0$. For $1/c$ and $1/c^2$ kept, $w\in\{0\}$,
-$\{0,-1,-2\}$, or $\{0,-1,-2,-3,-4\}$. An admissible rescaling would give a quadratic
-system with one variable fewer and, since $c\ne0$, the same projection to $x_1$.
+$\{0,-1,-2\}$, or $\{0,-1,-2,-3,-4\}$.
+
+Admissibility is \emph{necessary} for a term-wise rescaling of this kind to produce
+quadratic rows. It is also sufficient for an equivalent system only when $u=x_{157}$:
+then the row $x_{155}x_{156}=1$ survives, $c\ne0$, and the projection to $x_1$ is
+unchanged. When $u=x_{155}$ nothing forces $x_{156}\ne0$, and when $u=x_{156}$ the
+relation between $x_{155}$ and $x_{157}$ is cubic, so an admissible rescaling would not by
+itself give an equivalent system. Since the theorem asserts that no admissible
+rescaling exists, this only makes it stronger.
 
 \begin{theorem}\label{thm:A}
 For each of $x_{155}$, $x_{156}$, $x_{157}$ there is no admissible rescaling.
@@ -150,23 +159,41 @@ $X$ that contains Version~23's rows for these quantities and, in addition:
  for its ordinary product);
 \item[(D3)] rows forcing $v_\ell(c)$ odd at every prime $\ell$ dividing the scalar
  radical $M(X)$ of Version~23 \S\,\emph{Primes and the two quotients}, outside a fixed
- finite set (for example the alignment rows $w\,d_0^2=(x_{86}/K)G_c(t_0)$ and
- $x_{86}(t_0+21/32)=Kf_0^2$ of note N-Z2).
+ finite set. An example is the alignment rows of note N-Z2:
+ $w\,d_0^2=(R/9C^2)\,G(t_0)$ and $R\,(t_0+21/32)=9C^2f_0^2$, where $R$ is Version~23's
+ scalar, stored as the coordinate \emph{named} $x_{86}$ (coordinate number 14), $C=193^{10}$,
+ and $G(T)=\prod_{b}(32T-b)$ is Version~23's contact polynomial.
+\item[(D0)] the rows of $\mathcal D$ force $v(f)>0$ at a place above $193$. By
+ Version~23 Lemma \emph{v23:shift} this makes the chart rows Q6--Q11 equivalent to
+ $w_H=1/x(H-P)^2$, so that $G=B_H=\overline{1/x(H-P)}$ on every zero. Version~23 obtains
+ this from its scalar pole at $193$; in $\mathcal D$ it must come from the merged pole,
+ and that argument is not given here.
 \end{itemize}
-Let $F_0$ be the finite set of primes consisting of $2,3,7$, the primes of bad
-reduction of $E$ or of non-integral coefficients in some embedding, the primes at
+Here $E$ is the curve $y^2=x^3-Dx$ over $K$ of Version~23, with $D=11-6\sqrt2$ of norm
+$49$; its discriminant $64D^3$ involves only $2$ and $7$.
+Let $F_0$ be the finite set of primes consisting of $2,3,7$, the primes at
 which $P$ reduces to $O$ in some embedding, the primes of $\mathcal S$ and $D_*$, and
 the primes excluded in (D3).
 
+\begin{lemma}\label{lem:even}
+Let $\ell\nmid14$ and let $\sigma$ embed $K$ in a finite unramified extension of $\Q_\ell$.
+Every nonzero abscissa $x$ of a point of $E(K)$ has even valuation $v(\sigma x)$.
+\end{lemma}
+\begin{proof}
+$\sigma D$ is a unit. If $v(x)>0$ then $v(x^2-D)=0$ and $2v(y)=v(x)$. If $v(x)<0$ then
+$2v(y)=3v(x)$. Either way $v(x)$ is even.
+\end{proof}
+
 \paragraph{Hypothesis (E).} At $\ell\notin F_0$ each of $f,Z,T,F,G$ and the entries of
 $W_0,W_2$ playing the roles of $F,G$ is zero or has even valuation in each embedding.
-For $f$ and $G$ this is the standard fact that a nonzero abscissa on an elliptic curve
-with good reduction has even valuation. For the others it is asserted in Version~23
-(\S\,\emph{Formal points and the fixed prime} and Proposition
-\emph{ordinary-div}); see the inventory below.
+By Lemma~\ref{lem:even}, (E) holds for $f=1/x(H)$ and, given (D0), for
+$G=\overline{1/x(H-P)}$. It also holds for the chart entries, which satisfy
+$Fs^2+DF^2=G\tau^2+DG^2=1$ (Version~23, rows Q6--Q11), so are reciprocals of abscissas,
+and for $Z=x(H)/p_z$ and $T=k_*p_z/p_m$ with $p_z,p_m$ abscissas and $v(k_*)$ even.
+These last identifications are Version~23's definitions; see the inventory.
 
 \begin{proposition}\label{prop:B}
-Assume (E). Let $\ell\notin F_0$ be a prime inert in $K$. Then no rational solution of
+Assume (D0) and (E). Let $\ell\notin F_0$ be a prime inert in $K$. Then no rational solution of
 the rows of $\mathcal D$ has $v_\ell(c)$ odd.
 \end{proposition}
 
@@ -193,17 +220,17 @@ $-2\delta+2v(\sigma f)>-\delta/2$, so $v(\sigma f)>0$ and $\sigma(x(H))=1/\sigma
 non-integral. Since $\ell$ is a prime of good reduction, $\sigma(H)$ reduces to $O$.
 
 \emph{Step 4: $\bar\sigma(H)$ reduces to $\bar\sigma(P)$.} The term $c^4G^4$ of $W_1$ gives
-$-4\delta+4v(\sigma G)>-\delta/2$, so $v(\sigma G)>0$. As
-$\sigma(G)=\bar\sigma(1/x(H-P))$, the point $\bar\sigma(H-P)$ reduces to $O$.
+$-4\delta+4v(\sigma G)>-\delta/2$, so $v(\sigma G)>0$; this includes $G=0$, which means
+$H=P$. As $\sigma(G)=\bar\sigma(1/x(H-P))$ by (D0), the point $\bar\sigma(H-P)$ reduces to $O$.
 
 \emph{Step 5.} As $\ell$ is inert, $\bar\sigma=\varphi\circ\sigma$ for the Frobenius
-automorphism $\varphi$ of the unramified extension, and reduction commutes with
-$\varphi$. By Step~3, $\bar\sigma(H)$ reduces to $\varphi(O)=O$, so by Step~4
+automorphism $\varphi$ of the unramified extension, which preserves valuations. So
+$v(\bar\sigma f)=v(\sigma f)>0$, and $\bar\sigma(H)$ also reduces to $O$. By Step~4,
 $\bar\sigma(P)$ reduces to $O$. This contradicts $\ell\notin F_0$.
 \end{proof}
 
 \begin{corollary}\label{cor:B}
-Assume (E). For infinitely many integers $X$ the system $\mathcal D$ has no rational
+Assume (D0) and (E). For infinitely many integers $X$ the system $\mathcal D$ has no rational
 zero over $X$. In particular $\mathcal D$ does not define $\mathbb Z$ in $\mathbb Q$.
 \end{corollary}
 \begin{proof}
@@ -214,7 +241,8 @@ A prime $\ell\nmid 2\cdot3\cdot5\cdot7$ divides some value of
 $105\cdot2^{20}X^2+2400$ exactly when $-70$ is a square modulo $\ell$, and then, the
 root being simple, some residue class of $X$ modulo $\ell^2$ has
 $v_\ell(Y-1)=1$. By the Chebotarev density theorem in $\Q(\sqrt2,\sqrt{-70})$ there
-are infinitely many primes $\ell$ inert in $K$ with $(-70/\ell)=1$. Take one outside
+are infinitely many primes $\ell$ inert in $K$ with $(-70/\ell)=1$ (quadratic
+reciprocity and Dirichlet's theorem would also suffice). Take one outside
 $F_0$; Proposition~\ref{prop:B} excludes a zero over every $X$ in that residue class.
 \end{proof}
 
@@ -241,13 +269,18 @@ and checks the arithmetic of the example.
 Input & Use & Source and status\\\hline
 Version~23 rows & Theorem~\ref{thm:A}, design $\mathcal D$ & repository data, commit \texttt{2bbbec36}\\
 Pole rule (soundness) & Lemma~\ref{lem:pole} & proved here\\
-Even valuation of abscissas at good primes & (E) for $f,G$ & Silverman, \emph{AEC}, Ch.~VII (published)\\
+Even valuation of abscissas on $E$ & (E) for $f,G$ & Lemma~\ref{lem:even}, proved here\\
+Lemma \emph{v23:shift} & (D0) $\Rightarrow$ $G=B_H$; $x(H)=1/f$ & Version~23 manuscript (unrefereed)\\
+Rows Q20--Q21 & model for (D2) & Version~23 manuscript (unrefereed)\\
+Alignment rows & example for (D3) & note N-Z2 (unpublished, unaudited)\\
+Hensel's lemma & Corollary~\ref{cor:B} & standard (published)\\
 Reduction to $O$ iff non-integral $x$ & Steps 3--4 & Silverman, \emph{AEC}, VII.2 (published)\\
-Even valuation of $Z,T$ and chart entries & (E) & Version~23 manuscript (unrefereed)\\
+Chart rows, $Z$, $T$, $k_*$ & (E) for the remaining entries & Version~23 definitions (unrefereed)\\
 Definitions of $W_j$, $B_H$, $M$, $Y$ & design $\mathcal D$ & Version~23 manuscript (unrefereed)\\
 Chebotarev density theorem & Corollary~\ref{cor:B} & standard (published)\\
 \end{tabular}
 \end{center}
-The only unpublished input on which a proof step rests is hypothesis (E) for $Z$, $T$
-and the chart entries, which is stated as a hypothesis.
+The proof steps rest on two unpublished inputs, both made explicit: hypothesis (D0),
+which a concrete design must establish, and Version~23's definitions of the quantities
+entering $W_0,W_1,W_2,W_s'$, which (E) needs.
 \end{document}

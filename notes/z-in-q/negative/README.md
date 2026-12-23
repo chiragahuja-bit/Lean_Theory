@@ -15,7 +15,7 @@ and the remaining Protocol A steps below.
 | --- | --- | --- |
 | Theorem 1 | None of `c, 1/c, 1/c²` (`x155, x156, x157`) can be deleted by a diagonal rescaling by integer powers of `c`, with arbitrary integer row shifts. | Hand proofs from 4, 4 and 5 rows; z3 confirms all three. |
 | Lemma 2 | Soundness half of Version 23's pole rule. | Proved in the paper (elementary). |
-| Proposition 3 | In a design with one native pole of weight `c` on `Ψ = W₀W₁W₂W_s'`, and `c` forced odd at scalar primes, no rational zero has odd `v_ℓ(c)` at an inert `ℓ ∉ F₀`. | Proof given; assumes hypothesis (E). |
+| Proposition 3 | In a design with one native pole of weight `c` on `Ψ = W₀W₁W₂W_s'`, and `c` forced odd at scalar primes, no rational zero has odd `v_ℓ(c)` at an inert `ℓ ∉ F₀`. | Proof given; assumes (D0) (the design forces `v(f) > 0` above 193) and (E), which now follows from (D0) and Version 23's definitions. |
 | Corollary 4 | Such a design has no zero over infinitely many integers, so it does not define ℤ. | Proof via Chebotarev in `ℚ(√2, √−70)`. |
 
 **Deliberately left out** (kept in `../N-Z1-variable-map.md`, `../N-Z2-effective-128.md` and
@@ -27,15 +27,34 @@ theorem); and all variable-count estimates.
 
 | Step | Requirement | Status |
 | --- | --- | --- |
-| A1 | Full audit by a frontier model | **in progress** (independent agent, 2026-12-23); findings to be recorded here |
+| A1 | Full audit by a frontier model | **done** (independent agent, 2026-12-23). Findings and fixes below. |
 | A2 | Explicit reasoning and computations | done: every step written out; `check_negative.py` confirms the 37 row terms used and reruns the solver |
 | A3 | Inventory of cited theorems (published) and conventions | done in §4 of the paper. One unpublished input remains: hypothesis (E) for `Z`, `T` and the chart entries, taken from the Version 23 manuscript and **stated as a hypothesis** |
 | A4 | Any PR is backed by an update to the research notes | this folder and the links from `N-Z1` and `N-Z2` |
+
+## A1 audit findings and how they were resolved (2026-12-23)
+
+The auditor reran the checker, ran its own z3 check using only the rows cited in the proofs
+(all `unsat`), and checked Theorem 1, Lemma 2, Steps 1–3 and 5 and the Corollary's arithmetic
+line by line. The square class of `−2400/(105·2²⁰)` is `−70`, with no Legendre-symbol mismatch
+for primes up to 3000.
+
+| # | Severity | Finding | Resolution |
+| --- | --- | --- | --- |
+| 1 | MAJOR | Step 4 used `G = conj(1/x(H−P))`. Version 23 has this only when `v(f) > 0` above 193 (Lemma `v23:shift`), and it gets that from its scalar pole, which the design removes. | Added hypothesis **(D0)**; Proposition 3 and Corollary 4 now assume it; the abstract says so. **Open:** a concrete design must prove (D0). |
+| 2 | MAJOR | "An admissible rescaling gives the same projection" is false when deleting `x155` or `x156`. | Reworded: admissibility is necessary, and sufficient only for `x157`. The theorem, a non-existence claim, is unaffected. |
+| 3 | MAJOR | "Abscissas have even valuation, Silverman (published)" is mislabelled; it is false for general curves. | Replaced by Lemma 5, proved for `y² = x³ − Dx` with `ℓ ∤ 14`. (E) now follows from it and Version 23's definitions. |
+| 4 | MINOR | Inventory omitted Lemma `v23:shift`, rows Q20–Q21, note N-Z2 and Hensel. | Added. |
+| 5 | MINOR | Notation: `x86` is coordinate 14 (the scalar `R`); `K` clashed with `ℚ(√2)`; `G_c` undefined. | Fixed. |
+| 6 | MINOR | Multiplicity in the weight formula; ambiguous "defining row" for `x156`. | Fixed. |
+| 7 | MINOR | `F₀` should name the discriminant of the model. | Now `64D³`, primes 2 and 7. |
+| 8 | MINOR | Abstract stated the second result unconditionally. | Made conditional on (D0). |
+| 9 | MINOR | Chebotarev is more than needed. | Noted that reciprocity plus Dirichlet suffices. |
 
 ## Before submitting
 
 1. Resolve the A1 findings.
 2. Brox's `CONTRIBUTING.md` asks for: `python3 scripts/verify.py --full` in his repository, a
    rebuilt and inspected PDF, and an updated file manifest. None of this has been done.
-3. Ideally, remove hypothesis (E) for `Z`, `T` and the chart entries by proving it from the
-   definitions, or by citing a published source.
+3. Settle (D0) for a concrete design, or keep Proposition 3 explicitly conditional on it.
+4. A second audit of the revised text (A1 again), since the fixes changed statements.
