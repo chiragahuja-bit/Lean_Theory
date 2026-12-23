@@ -165,6 +165,28 @@ no zero over most integers, and the known repair brings it to about 137–140. S
 the unit registers cannot be rescaled away (Theorem 1), and the aligned single-pole design has no
 zero over infinitely many integers (Corollary 4). See `negative/README.md`.
 
+## Frontier leads checked (2026-12-23)
+
+- **Affine rows.** Neither the 138 nor Brox's 128 has a row of degree at most 1, so no variable
+  can be removed by affine substitution. (This corrects the scope of test 1, which only covered
+  variables used linearly everywhere.)
+- **Third slope as a polynomial in the other two.** Saves 4 variables on paper, but fixes the
+  free slope `t₀`, which Version 23's witness construction uses to select contact primes.
+  Completeness would break.
+- **Simpler scalar `R`.** Every variant found that keeps `R`'s odd primes and its valuation at
+  193 still needs three registers.
+- **Brox's 95-variable quartic** (`computation/mordell_twist95_20261208`, commit `1d39d9c`).
+  It assumes a **uniform height bound for all quadratic points** on a fixed genus-7 curve,
+  `h(g) ≤ A(1 + log|disc K|)`. That is an effective-Mordell (Vojta-type) conjecture, open, and
+  not reachable by Chabauty–Coleman, which works one field at a time. The family is also
+  ineffective.
+- **Brox's 102–107 circuits.** These need a power bound `η > 1/1025` for a four-contact odd
+  mass. Only qualitative divergence is proved (genus-seven double cover). This is an open
+  analytic problem.
+
+**Conclusion.** Every large cut found so far rests on an open conjecture, and every elementary
+cut tried here fails. No realistic route below 138 was found in this session.
+
 ## What Lean can and cannot do here
 
 - **Can do:** a compression certificate. If a new system `P'` is obtained from V23, Lean can
