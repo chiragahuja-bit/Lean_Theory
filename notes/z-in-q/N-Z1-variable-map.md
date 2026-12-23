@@ -1,0 +1,129 @@
+# N-Z1: Where the 138 variables go, and which savings fail
+
+## Metadata
+
+| Field | Value |
+| --- | --- |
+| ID | `N-Z1` |
+| Title | Variable map of the Version 23 quartic and first compression tests |
+| Kind | source analysis / computation / conjecture |
+| Addresses | new goal: an explicit quartic defining ℤ in ℚ with fewer than 138 variables |
+| Depends on | `elliotglazer/diophantine-z-q` at `2bbbec36` (2026-12-23), file `research/version23/construction/inputs/quadrics.json`; `JoseBrox/diophantine-z-q_improvements` at `d3defb6` (2026-12-14) |
+| Produces | `scripts/z-in-q/*.py` (analysis scripts); conjectures `Z-C1`, `Z-C2` below |
+| Status | exploratory; nothing here is Lean-checked yet |
+| Last updated | 2026-12-23 |
+
+## Where the record stands (read from the repositories, 23 December 2026)
+
+| Construction | Variables | Status |
+| --- | ---: | --- |
+| Version 23, specified quartic (Glazer's main repo) | 138 | current unconditional explicit record; 116 quadratic rows |
+| Brox, specified quartic (319-bit member) | 138 | same width, smaller coefficients |
+| Brox, one-conic quartic **family** | 128 | threshold ineffective: no specific member is certified |
+| Brox, partial circuits | 102–107 | not proved to define ℤ |
+
+So "fewer than 175" is already achieved by others. A new result must go **below 138**.
+
+What Lean covers today: Glazer's repo has a hypothesis-free Lean proof that *some* polynomial
+defines ℤ in ℚ, but with about 2.9·10¹¹ variables. Its README states that the Lean proof does
+**not** certify the 138-variable quartic. The quartics rest on published arithmetic (Tian–Yuan–
+Zhang, Châtelet surfaces, Rédei matrices) that is not in Mathlib.
+
+## The 138 variables by block
+
+Pairs `(a, b)` stand for one element `a + b√2` of ℚ(√2). For example `nd1` is the product
+`F·(h+s+t)` in ℚ(√2), and the norm is `a² − 2b²`. The final polynomial is the sum of squares of
+116 quadratic rows, so every row must stay **quadratic**.
+
+| Block | Variables | Role (from row shapes) |
+| --- | ---: | --- |
+| input `x1`, `x37 = x1²` | 2 | the rational input and its square |
+| scalar `x76`, `x86`, `rinv` | 3 | rational function of the input and its reciprocal |
+| unit `x155 = c`, `x156 = 1/c`, `x157 = 1/c²` | 3 | common weight and its reciprocals |
+| test square `x15, x16, x50, x51` | 4 | `T = (x15 + x16√2)²` |
+| shared reference `x17–x20, x99, x100` | 6 | reference chart coordinates |
+| three detector blocks n, t, z | 3 × 12 = 36 | same template: `F, G, h, s, t, d` in ℚ(√2) |
+| contact lists 0, 1, 2 | 13 | one quartic contact curve at three slopes |
+| two pole gadgets | 11 + 9 = 20 | ordinary pole and scalar pole, identical templates |
+| product chain E, H, VG, mm, W, … | about 40 | normalized products of norm forms |
+| tower | 5 | cover / weight tower |
+
+(Exact assignment: `scripts/z-in-q/census.py`.)
+
+## Tests run, all negative
+
+1. **Linear elimination.** No variable is defined linearly by a row and used only linearly
+   elsewhere (`linelim.py`). So no variable can be substituted out while keeping rows quadratic.
+   This matches the credited "linear reduction to 138".
+2. **Unused or single-use variables.** All 138 are used. Five appear in only one row, each as a
+   square (`p² = …`): these are square tests and carry arithmetic content.
+3. **Removing one of `c, 1/c, 1/c²` by rescaling.** Rescaling each variable by a power of `c`,
+   `v ↦ c^e(v)·v`, is a bijection on solutions when `c ≠ 0`, so it cannot change the defining
+   property. z3 shows that **no** exponents keep all rows quadratic after removing `x157`,
+   `x156` or `x155` (`variants.py`). A minimal conflict for `x157` uses only four rows:
+   `VG1.a`, `Lt.a`, `zsum.a` and `sharedT.relation3.0`. The cause is that `x19, x20` must keep
+   weight 0 (the dense reference row mixes constants with their squares), yet they share
+   `VG1.a` with the term `x157² = 1/c⁴`.
+4. **Affine shift plus rescaling.** Shifting `VGia = VGia' + x157` removes the `x157²` terms
+   (`shift.py`), but the conflict moves to `Wfinal`, which ties the chain to the pole's norm
+   coordinates `x150, x151`. Still infeasible.
+
+Tests 3–4 agree with Brox's published obstruction "Physical detector weights and Laurent
+scaling" (v67), now checked on the current V23 system itself.
+
+Brox's `negative_results/` also excludes several structural ideas, so do not retry them without
+reading those first: merging the two pole square tests, sharing first-conic values across pole
+certificates, products of contact functions, and fixed rational parity combinations.
+
+## Conjectures
+
+**Z-C1 (compilation is exhausted).** No system with fewer than 138 variables arises from the V23
+system by triangular changes of coordinates, meaning rescalings by powers of `c` together with
+affine shifts by earlier variables. Then any saving has to change the mathematics, not only the
+compilation.
+*Evidence:* tests 1–4. *Not yet shown:* general affine shifts across all blocks (the next solver
+run), or non-triangular changes.
+
+**Z-C2 (the realistic route below 138).** The savings of the 128-variable one-conic family are
+compilation tricks: reusing the raw weight in place of a stored square, and omitting an inverse
+register once nonvanishing is forced elsewhere. These carry over to a *specified* member
+(explicit `N`) only if its threshold can be made effective. The gap 128 → 138 is therefore an
+effectivity problem, not a register problem.
+*Evidence:* Brox's `computation/one_conic_quartic128_20261212/README.md`. *Status:* this is a
+reading of their text, not checked.
+
+## What Lean can and cannot do here
+
+- **Can do:** a compression certificate. If a new system `P'` is obtained from V23, Lean can
+  prove `∀ q, (∃ w, P138(q, w) = 0) ↔ (∃ w', P'(q, w') = 0)`. That is finite algebra, and it
+  gives "P' defines ℤ **if** V23 does". That claim is honest, but it is relative to the
+  manuscript.
+- **Can also do:** a Lean proof of the four-row obstruction in test 3. It is small, but it is a
+  negative result.
+- **Cannot do now:** prove that any explicit quartic defines ℤ from scratch. That needs the
+  elliptic-curve arithmetic, which is not formalized.
+
+## Procedure: Protocol A for informal verification
+
+This project follows "Protocol A" from a talk slide, *Protocols for informal math verification*.
+The slide says Protocol A is "sufficient to weed out almost all hallucinations from frontier
+models". Every claim in this track that is not checked in Lean must pass all four steps before
+it is called verified. The table records the current status.
+
+| Step | What it requires | How this track applies it | Status for N-Z1 |
+| --- | --- | --- | --- |
+| A1 | Full audit by a frontier model | An independent model session reads the note, the scripts and the cited files, and must not reuse this session's reasoning. Its findings are recorded in this note. | **not done** |
+| A2 | Explicit reasoning and computations wherever possible | Each claim states its argument, or names the script and input that produced it, so anyone can rerun it. Solver "unsat" results cite the conflicting rows. | done for tests 1–4 (`scripts/z-in-q/`) |
+| A3 | Inventory of cited theorems, which must be **published**, and of the conventions used | Keep a table of every theorem used, with its source, version and hypotheses, and of conventions (variable counting includes the input; pairs `(a, b)` mean `a + b√2`). Preprints and unpublished notes are marked as such and cannot carry a claim. | started: this note cites only repository files, not theorems. The table is still to write. |
+| A4 | Every PR is backed by an update to the cumulative research notes | No commit or PR on this track without a matching update under `notes/z-in-q/`. A contribution to Glazer's or Brox's repository must also update their research notes, as their contribution rules ask. | in force from now |
+
+A Lean proof replaces A1–A3 for the statement it proves, but only for that statement. A
+compression certificate (see above) is still relative to the V23 manuscript, so the manuscript's
+own claims keep their Protocol A status.
+
+## Next steps
+
+1. Extend the z3 search to general affine shifts (test Z-C1 properly).
+2. Read the one-conic 128 construction row by row, and list which of its tricks the
+   three-label 138 lacks.
+3. Only once a concrete 137-variable system exists: write its Lean compression certificate.
