@@ -145,3 +145,23 @@ Start obligation 3, an exact compatibility check of the two-square swap inside C
 because it is concrete and cheap. If the count really is 32, take up obligation 1 (the selection
 theorem), which is the real mathematics. Coordinate with Brox: his group owns Center 35 and may
 already be pursuing this.
+
+## 8. Results of the two parallel attempts (2026-12-26)
+
+- **Route 132 (`N-Z6-route132.md`, fork A).** The construction (132 variables, 112 quadratic rows,
+  `route132/system132.json`) and soundness are verified: Version 23 uses the pole rule only at
+  primes where the two-square obstruction holds, never at 3. Completeness is **not established**.
+  For the honest pole inputs the two-square fiber is fixed by `b`, and making its 2-isogeny
+  Selmer group minimal requires controlling the primes of `b − 1` and `4b − 1`, quadratics in a
+  free witness. That is a Schinzel-type hypothesis, not among the released claims.
+- **Below 35 (`N-Z7-center35-gadget.md`, fork B).** Best candidate G5 (single-twist pole,
+  `q′ = Q′ = 0`): **33 variables**. Its soundness is proved, and random checks agree (14,018
+  trials, 0 violations, with a non-vacuous control). Completeness is **open**: it needs a point
+  in a prescribed Kummer class on `y² = x³ − N²x`. Finite Sha with parity gives rank ≥ 1 but not
+  that class.
+- **Common lesson.** In both cases the saved coordinates are exactly what gave the witnesses a
+  **free twist parameter** (Bhargava–Burungale's auxiliary twist `n′`, or the native pole's `n`).
+  Completeness relies on that freedom, and finite Sha does not replace it. So a cheaper pole
+  needs either a new source of freedom costing fewer coordinates, or a selection or
+  equidistribution theorem for Selmer groups in thin families. Neither is among the released
+  claims.
