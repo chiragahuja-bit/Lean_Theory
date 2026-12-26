@@ -6,7 +6,7 @@
 | --- | --- |
 | ID | `N-Z5` |
 | Goal | a quartic defining ℤ in ℚ with fewer than 35 variables, assuming only hypotheses whose claimed proofs have been **released** (and need audit) |
-| Status | survey and a candidate route; nothing proved |
+| Status | survey; **Z-C5 (32) fails the compatibility check**; follow-ups Z-C6 (45) and Z-C7 (132) open |
 | Last updated | 2026-12-23 |
 
 ## 1. Claimed proofs released in 2026 (survey, 23 December)
@@ -97,7 +97,49 @@ family `E_b`.
 - **BSD rank.** Gives rank ≥ 1 when the analytic rank is odd. It helps step 1, but alone it does
   not give a point in a prescribed Kummer class.
 
-## 6. Recommended next step
+## 7. Compatibility check (2026-12-26): Z-C5 fails; two weaker routes remain
+
+**Center 35's pole tests a different property.** From its rows
+`(p′)² = BP′`, `(q′)² = BQ′`, `U′V′ = ℋ`, `(A+P′)U′ = (A+Q′)K′`, `(A−P′)V′ = (A−Q′)K′`
+(README §1), one gets `ℋ(A² − P′²) = K′²(A² − Q′²)`. At a prime where `v(AB)` is odd, `P′/A` and
+`Q′/A` have odd valuation, so both brackets have even valuation and **`v(ℋ)` is even** (§2). So
+Center 35's pole certifies the *parity of `ℋ` at the odd primes of `AB`*. Its completeness uses
+Bhargava–Burungale v2 Thm. 2.3, with points on the twists `n′` and `n′k₀`, `k₀` the squarefree
+part of `ℋ` (§4).
+
+Brox's two-square test certifies a different property: *`b` has no prime of negative odd
+valuation*. That is the native-pole property. So the swap is **not a drop-in** for Center 35, and
+**Z-C5 (32 variables) fails as stated**. A route below 35 by this idea would need a new small
+gadget for Center 35's parity property, whose completeness would again be a rational-point problem.
+Not attempted.
+
+**Where the swap does apply.**
+
+| Quartic | Native pole (7 coordinates) | Swap gives | Hypotheses then |
+| --- | --- | --- | --- |
+| abc-48 (Brox `abc48_20261212`, rows (3)) | `p₀² = 7uP₀`, `q₀² = 7uQ₀`, `L₀ = 1 − P₀Q₀`, `U₀V₀ = T_p² − 7u`, ratio row; `b = 7u/T_p²` | **45** (**Z-C6**) | OpenAI abc + finite Sha + selection theorem + retained inputs |
+| Version 23 (138) | two native poles (ordinary, scalar) | **132** (**Z-C7**) | finite Sha + selection theorem + retained inputs; **no abc** |
+
+Quartic rows for the swap with `b = N/σ²`: `w = R′s`, `Y′² = σ² + d′ws − d′R′`,
+`Z′² = σ² + d′ws − 4d′R′`, checked in SymPy to equal `σ²` times Brox's affine rows. For abc-48:
+`N = 7u`, `σ = T_p`.
+
+**Soundness matches.** If `v(d′R′)` is odd, "`b` has no negative odd valuation" is equivalent to
+Version 23's pole rule `2v(s′) < v(d′R′)`, because `v(b) = v(d′R′) − 2v(s′)`. Caveat: Brox's
+two-square proof excludes `p = 3`, and the degenerate cases `σ = 0` and `b ∈ {1, 1/4}` need
+handling.
+
+**Completeness is the open part, as before.** Every pole input `b` arising from the honest
+witnesses needs a rational point on `E_b` in the class `b·ℚ^×2`. That is the selection theorem of
+§4, obligation 1. For Z-C7 it must work with Version 23's anchor and witness order, including the
+scalar pole at 193.
+
+**Next:** Z-C7 is the most interesting. It would improve the explicit record using a released
+claim, without abc. Its first check is whether Version 23's pole inputs (`b_o = 7c/(9s_o²)` and
+the scalar `b_s`) can be steered into Selmer-minimal classes while keeping every other
+preparation, the same selection question as before.
+
+## 6. Recommended next step (superseded by §7)
 
 Start obligation 3, an exact compatibility check of the two-square swap inside Center 35's rows,
 because it is concrete and cheap. If the count really is 32, take up obligation 1 (the selection
